@@ -1,0 +1,45 @@
+nrack Proprietary License
+Copyright (c) 2026 bhbmaster. All rights reserved.
+
+Scope
+
+These terms apply to the original nrack code, graphics, interface, game
+content and documentation to the extent that bhbmaster holds the rights.
+Third-party materials remain subject to their own terms.
+
+Permitted use
+
+You may play nrack for personal, noncommercial purposes, including
+individual study, at https://bhbmaster.github.io/nrack-play/. You may
+share that link. This permission includes the copies your browser makes
+in the ordinary course of playing the game.
+
+Other uses
+
+Except as permitted above, you need prior written permission from
+bhbmaster to copy, modify, adapt, distribute, republish, sell, sublicense,
+host or commercially exploit the covered materials, in whole or in part.
+This includes offering a copy as a competing service, embedding the game
+in another product or distributing a rebranded version.
+
+To request permission, contact bhbmaster through
+https://github.com/bhbmaster/nrack-play. Describe the intended use and
+obtain written permission before proceeding.
+
+Existing rights
+
+These terms do not limit rights granted by applicable law or the rights
+GitHub users have under the GitHub Terms of Service, including viewing
+and forking a public repository through GitHub.
+
+Third-party notices
+
+The following bundled components retain their respective licenses.
+
+- three.js is provided under the MIT License. See assets/three-LICENSE.txt.
+- Inter is provided under the SIL Open Font License 1.1.
+  See assets/inter-LICENSE.txt.
+- Space Grotesk is provided under the SIL Open Font License 1.1.
+  See assets/space-grotesk-LICENSE.txt.
+
+Third-party names and trademarks belong to their respective owners.

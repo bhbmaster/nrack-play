@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>nrack · GPU cluster simulator</title>
+  <meta name="description" content="Build a GPU cluster and troubleshoot training incidents in 2D or 3D. Try 12 levels, a daily challenge and 44 interview questions.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e18">
+  <meta name="version" content="0.7.1">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/inter.woff2">
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pane="board">
+<header>
+  <div class="top">
+    <h1><img src="assets/mark.svg" alt="">nrack</h1>
+    <button id="lvls" aria-haspopup="dialog"></button>
+    <div class="end">
+      <button id="daily" aria-haspopup="dialog"><i data-icon="calendar"></i>Daily</button>
+      <button id="talk"><i data-icon="mic"></i>Interview</button>
+      <button id="parts"><i data-icon="book"></i>Parts</button>
+      <button id="nums"><i data-icon="hash"></i>Numbers</button>
+      <button id="who" hidden></button>
+    </div>
+    <button id="more" aria-label="Menu" aria-haspopup="dialog"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main>
+  <section class="play" aria-label="Cluster">
+    <div class="topline">
+      <div id="hud" class="hud"></div>
+      <div class="tabs" id="dims" role="group" aria-label="View">
+        <button id="v2" aria-pressed="true"><i data-icon="flat"></i>2D</button>
+        <button id="v3" aria-pressed="false"><i data-icon="cube"></i>3D</button>
+      </div>
+      <button id="expand" class="icon" aria-label="Expand board" title="Expand board" aria-pressed="false"><i data-icon="expand"></i></button>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="svg" aria-label="Cluster board"></svg>
+      <canvas id="gl" tabindex="0" aria-label="3D view of the cluster" hidden></canvas>
+      <div id="cams" hidden>
+        <button id="resetcam" aria-label="Reset camera" title="Reset camera"><i data-icon="home"></i></button>
+        <button id="walk" aria-pressed="false">Walk</button>
+        <button id="fwd" hidden aria-label="Walk forward"><i data-icon="up"></i></button>
+        <button id="zin" aria-label="Zoom in">+</button>
+        <button id="zout" aria-label="Zoom out">−</button>
+      </div>
+    </div>
+    <div class="boardfoot">
+      <div class="legend" id="legend"></div>
+      <button id="detail" class="icon" aria-label="Zoom into the board" aria-pressed="false" title="Zoom in and pan the board"><i data-icon="zoomIn"></i></button>
+      <button id="hardware" aria-haspopup="dialog" title="Inspect this cluster"><i data-icon="chip"></i>Hardware</button>
+      <div id="wiretools">
+        <button id="ports" aria-haspopup="dialog"><i data-icon="plug"></i>Ports</button>
+        <button id="undo" title="Undo" aria-label="Undo" class="icon"><i data-icon="undo"></i></button>
+        <button id="clear" title="Unplug all" aria-label="Unplug all" class="icon"><i data-icon="clear"></i></button>
+      </div>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="strip" id="strip"></div>
+    <div id="quick"></div>
+  </section>
+  <div id="divider" role="separator" tabindex="0" aria-label="Terminal height" aria-orientation="horizontal" aria-controls="term" title="Drag to resize the terminal. Use ↑ and ↓ or double-click to reset."><span></span>Resize terminal<span></span></div>
+  <section class="console" aria-label="Terminal">
+    <div class="cap"><i data-icon="terminal"></i>Terminal<span id="entries"></span>
+      <button id="latest" hidden>Latest ↓</button>
+      <div class="type-tools">
+        <button id="smaller" aria-label="Smaller terminal text" title="Smaller text">A−</button>
+        <button id="larger" aria-label="Larger terminal text" title="Larger text">A+</button>
+        <button id="wrap" aria-label="Wrap long lines" title="Wrap long lines" aria-pressed="true"><i data-icon="wrap"></i></button>
+      </div>
+      <button id="logs" class="icon" title="Open full terminal" aria-label="Open full terminal"><i data-icon="expand"></i></button>
+    </div>
+    <div id="term" class="term" role="log" tabindex="0"></div>
+  </section>
+  <section class="side" aria-label="Controls">
+    <div class="cap"><span id="phase"></span>
+      <button id="hint" title="Show a hint"><i data-icon="bulb"></i>Hint</button>
+      <button id="restart" class="icon" title="Restart level" aria-label="Restart level"><i data-icon="restart"></i></button>
+    </div>
+    <section id="brief" aria-label="Mission">
+      <button id="goalToggle" aria-controls="current" aria-expanded="true">
+        <i data-icon="target"></i><span><b>Goal</b> <span id="goal"></span></span><i data-icon="down"></i>
+      </button>
+      <div id="current"><i data-icon="pulse"></i><span><b>Now</b> <span id="situation"></span></span></div>
+      <div id="nextStep"><i data-icon="arrow"></i><span><b>Next</b> <span id="advice"></span></span></div>
+    </section>
+    <div id="mobilehud" class="hud"></div>
+    <aside class="panel" id="panel" tabindex="-1"></aside>
+  </section>
+</main>
+<nav id="mobile" aria-label="Game sections">
+  <button data-pane="board"><i data-icon="flat"></i>Board</button>
+  <button data-pane="panel"><i data-icon="sliders"></i><span id="tabname">Setup</span></button>
+  <button data-pane="term"><i data-icon="terminal"></i>Terminal<span id="badge" hidden></span></button>
+</nav>
+<footer><span>nrack v0.7.1</span> Independent study game. Unaffiliated with NVIDIA. Some rates and prices are estimates.
+  <a href="LICENSE.txt" target="_blank" rel="noopener">© 2026 bhbmaster · License</a>
+  <button id="stats" aria-haspopup="dialog"><i data-icon="pulse"></i>Visitor stats</button>
+</footer>
+<div id="splash" role="status" hidden>
+  <div class="signal"><i data-icon="pulse"></i></div>
+  <div><div id="launchLabel" class="eyebrow"></div><h2 id="launchName"></h2><p id="launchText"></p></div>
+  <span class="skip">Tap or press a key to continue</span>
+</div>
+<div id="notice" role="status" hidden></div>
+<div id="tip" tabindex="-1" role="dialog" aria-label="What this word means" hidden></div>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h2 id="dt"></h2><button id="dx" class="icon" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="db" id="db"></div>
+</dialog>
+<noscript>Enable JavaScript to run the simulator.</noscript>
+<script type="module" src="js/nrack.min.js"></script>
+</body>
+</html>
