@@ -6,7 +6,7 @@ html:has(#welcome[open],#handoff[open]){overflow:hidden}
 body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{visibility:hidden}
 #welcome{
   width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:none;border-radius:0;
-  background:radial-gradient(ellipse at 72% 38%,#12374981,transparent 53%),linear-gradient(120deg,#0d1729,var(--bg) 77%);overflow:auto;
+  background:radial-gradient(ellipse at 72% 38%,var(--hero-light,#12374981),transparent 53%),linear-gradient(120deg,var(--hero-base,#0d1729),var(--bg) 77%);overflow:auto;
 }
 #welcome::backdrop{background:var(--bg);backdrop-filter:none}
 .lobby{
@@ -18,7 +18,7 @@ body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{v
 .lobby-top,.track-label,.recap-top{justify-content:space-between}
 .wordmark{font:700 34px/1 Space,Inter,sans-serif;letter-spacing:-.065em}
 .wordmark img{width:36px}
-.lobby-top button,.recap-top button{color:#bdcde2;border-radius:24px;font-size:13px}
+.lobby-top button,.recap-top button{color:var(--secondary,#bdcde2);border-radius:24px;font-size:13px}
 .lobby-top button .ico{color:var(--aqua)}
 .hero{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;margin-block:auto;row-gap:26px}
 .intro-copy{align-self:end}
@@ -31,19 +31,19 @@ body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{v
 #welcome .menu-actions button,#handoff .recap-actions button{
   justify-content:center;font-weight:680;font-size:16px;min-height:52px;padding-inline:20px;border-radius:12px
 }
-.menu-actions button:not(.go){background:#17253a}
-#welcome .go,#handoff .go{box-shadow:0 4px 30px #43dfbf17;font-weight:750}
+.menu-actions button:not(.go){background:var(--card,#17253a)}
+#welcome .go,#handoff .go{box-shadow:0 4px 30px var(--halo,#43dfbf17);font-weight:750}
 .track-label{font-weight:650;font-size:15px;margin-bottom:11px}
 .track-label span{font:13px var(--mono);color:var(--soft)}
 .segments{display:flex;gap:6px}
-.segments span{flex:1;background:#27374f;height:6px;border-radius:4px}
-.segments .played{background:var(--aqua);box-shadow:0 0 12px #66eed424}
+.segments span{flex:1;background:var(--divider,#27374f);height:6px;border-radius:4px}
+.segments .played{background:var(--aqua);box-shadow:0 0 12px var(--halo,#66eed424)}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #welcome .modes button{
-  gap:14px;background:linear-gradient(120deg,#17263c,#121d31);border-radius:15px;
+  gap:14px;background:linear-gradient(120deg,var(--card,#17263c),var(--beam,#121d31));border-radius:15px;
   padding:22px 18px;font-size:16px;font-weight:680;
 }
-.modes small{display:block;font-size:13px;color:#adbed6;font-weight:450;margin-top:3px}
+.modes small{display:block;font-size:13px;color:var(--muted,#adbed6);font-weight:450;margin-top:3px}
 .modes .ico:first-child,.preview-level .ico{width:25px;height:25px;color:var(--aqua)}
 .modes [data-open=daily] .ico:first-child{color:var(--sun)}
 .modes [data-open=talk] .ico:first-child{color:var(--blue)}
@@ -53,11 +53,11 @@ body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{v
 .lobby-foot button{margin-left:auto}
 .lobby-foot button:hover,.lobby-foot a:hover{color:var(--aqua);background:none;text-decoration:underline}
 @media(hover:hover){
-  #welcome .modes button:hover,.menu-actions button:not(.go):hover{background:#203149;border-color:#538699}
-  #welcome button.go:hover,#handoff button.go:hover{color:#082c2b;background:#90ffe5}
+  #welcome .modes button:hover,.menu-actions button:not(.go):hover{background:var(--raised,#203149);border-color:var(--pop,#538699)}
+  #welcome button.go:hover,#handoff button.go:hover{color:var(--inverse,#082c2b);background:var(--accent-hover,#90ffe5)}
 }
 
-#handoff{width:min(548px,calc(100% - 28px));max-height:93dvh;border-radius:22px;background:linear-gradient(145deg,#182a40,#101a2b 65%)}
+#handoff{width:min(548px,calc(100% - 28px));max-height:93dvh;border-radius:22px;background:linear-gradient(145deg,var(--card,#182a40),var(--beam,#101a2b) 65%)}
 .recap{display:grid;gap:23px;padding:26px}
 .result-row{gap:22px}
 .result-row h2{font-size:28px;line-height:1.1;margin-bottom:7px}
@@ -65,11 +65,11 @@ body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{v
 #recapBest{color:var(--aqua);font-size:13px;margin-top:8px}
 .points{
   width:110px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-content:center;text-align:center;
-  background:radial-gradient(closest-side,#102034 87%,transparent 89%),conic-gradient(var(--aqua) var(--score),#314660 0)
+  background:radial-gradient(closest-side,var(--beam,#102034) 87%,transparent 89%),conic-gradient(var(--aqua) var(--score),var(--stroke,#314660) 0)
 }
 .points b{font:700 42px/1 Space,Inter,sans-serif;letter-spacing:-.06em}
 .points small{color:var(--soft)}
-.preview-level{display:flex;align-items:flex-start;gap:14px;padding:19px;background:#0c1524;border:1px solid var(--line);border-radius:14px}
+.preview-level{display:flex;align-items:flex-start;gap:14px;padding:19px;background:var(--well,#0c1524);border:1px solid var(--line);border-radius:14px}
 .preview-level h3{font-size:21px;margin-block:7px 4px}
 .preview-level p{font-size:14px}
 .recap-actions button{flex:1}
@@ -142,9 +142,9 @@ body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{v
 }
 
 /* Role filters in the campaign picker */
-.levels .roles{display:flex;gap:5px;padding:4px;background:#0a121f;border:1px solid #27374f;border-radius:13px;margin-top:14px}
-.roles button{flex:auto;justify-content:center;text-align:center;min-height:40px;padding:6px 3px;color:#b9cce3;background:transparent;border:1px solid transparent}
-.roles button[aria-pressed=true]{background:#193f45;color:var(--aqua);border-color:#367176}
+.levels .roles{display:flex;gap:5px;padding:4px;background:var(--well,#0a121f);border:1px solid var(--divider,#27374f);border-radius:13px;margin-top:14px}
+.roles button{flex:auto;justify-content:center;text-align:center;min-height:40px;padding:6px 3px;color:var(--secondary,#b9cce3);background:transparent;border:1px solid transparent}
+.roles button[aria-pressed=true]{background:var(--accent-bg,#193f45);color:var(--aqua);border-color:var(--accent-border,#367176)}
 .levels h3{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
 .levels h3 small{color:var(--blue);font:500 13px var(--mono)}
 .hardware .sources{margin:18px 0;line-height:1.5}

@@ -2,23 +2,23 @@
 .console .term{min-height:0}
 #shellLine{
   display:flex;align-items:center;gap:8px;flex:none;padding:5px 12px 5px 18px;
-  border-top:1px solid var(--line);background:#101b2c;
+  border-top:1px solid var(--line);background:var(--beam,#101b2c);
 }
-#shellLine:focus-within{border-top-color:#47998f}
+#shellLine:focus-within{border-top-color:var(--accent-line,#47998f)}
 #shellLine label{cursor:text;font:600 13px var(--mono);color:var(--aqua)}
 #shellLine label b{margin-left:5px}
 #shellInput{
   flex:1;min-width:0;background:none;border:none;border-radius:4px;
   font:var(--terminal-size,14px)/1.45 var(--mono);color:var(--ink);caret-color:var(--aqua);padding:4px 3px;
 }
-#shellInput:focus{outline:none;background:#152338;box-shadow:inset 0 -1px var(--aqua)}
+#shellInput:focus{outline:none;background:var(--card,#152338);box-shadow:inset 0 -1px var(--aqua)}
 #shellInput::placeholder{color:var(--soft);opacity:1}
 #shellLine button{min-height:32px;padding:4px 11px;font-size:13px;border-radius:7px;font-weight:650}
-#shellHelp{color:#c7d5e9}
-#shellRun{background:#16383e;border-color:#316365;color:var(--aqua)}
-#shellRun:hover{background:#205159}
+#shellHelp{color:var(--secondary,#c7d5e9)}
+#shellRun{background:var(--accent-bg,#16383e);border-color:var(--accent-border,#316365);color:var(--aqua)}
+#shellRun:hover{background:var(--accent-border,#205159)}
 .shell-choices{display:grid;gap:5px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(262px,100%),1fr))}
-.shell-choices button{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:2px;padding:7px 10px;font:13px/1.4 Inter,sans-serif;color:#bccce3}
+.shell-choices button{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:2px;padding:7px 10px;font:13px/1.4 Inter,sans-serif;color:var(--secondary,#bccce3)}
 .shell-choices code{font:600 .98em/1.4 var(--mono);color:var(--aqua);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 @media(max-width:900px){
   #shellLine{padding:5px 8px 5px 11px;gap:5px}

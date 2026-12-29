@@ -5,21 +5,21 @@
 #accountDialog .db{gap:14px;font-size:14px}
 #accountDialog form,#accountDialog label,#securityPanel{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 #accountDialog label{font-weight:600;gap:6px}
-#accountDialog input{border-radius:9px;padding:10px 12px;background:var(--bg);border:1px solid #49617f;font-size:16px;font-weight:450;width:100%}
+#accountDialog input{border-radius:9px;padding:10px 12px;background:var(--bg);border:1px solid var(--outline,#49617f);font-size:16px;font-weight:450;width:100%}
 #accountDialog .db button{min-height:46px;text-align:center;font-weight:650}
-#accountDialog small{color:#b1bfd4;font-size:13px;line-height:1.45}
+#accountDialog small{color:var(--muted,#b1bfd4);font-size:13px;line-height:1.45}
 #accountDialog #accountWarning{color:var(--sun)}
 #accountDialog #accountForgot,#accountDialog #accountBack{border-color:transparent;color:var(--aqua)}
-#accountDialog #accountMode{border-color:#44607f}
-#securityPanel{background:#0c1526;border:1px solid #2e415a;border-radius:12px;padding:15px}
-#accountDialog #accountReset{border-color:#326e6e;color:var(--aqua);background:#103135}
-#accountDialog #accountReset:hover{background:#16454b}
+#accountDialog #accountMode{border-color:var(--outline,#44607f)}
+#securityPanel{background:var(--well,#0c1526);border:1px solid var(--stroke,#2e415a);border-radius:12px;padding:15px}
+#accountDialog #accountReset{border-color:var(--accent-border,#326e6e);color:var(--aqua);background:var(--accent-bg,#103135)}
+#accountDialog #accountReset:hover{background:var(--accent-bg,#16454b)}
 #accountDialog .linkedEmail{color:var(--ink)}
-#accountDialog #accountSuccess{padding:12px;background:#113637;color:var(--aqua);border-radius:9px}
+#accountDialog #accountSuccess{padding:12px;background:var(--accent-bg,#113637);color:var(--aqua);border-radius:9px}
 #accountDialog #playerLabel+h3{margin-top:3px;font-size:21px}
 #accountDialog .account-rule{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px}
 #accountDialog .account-rule::before,#accountDialog .account-rule::after{content:"";height:1px;background:var(--line);flex:auto}
-#accountDialog #accountGoogle{color:#15233a;background:#f3f6fc}
+#accountDialog #accountGoogle{color:var(--card,#15233a);background:var(--strong,#f3f6fc)}
 #accountDialog #accountGoogle:hover{background:white}
 #accountDialog #accountName{font-size:24px}
 #accountDialog #accountSync{color:var(--aqua)}

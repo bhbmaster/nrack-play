@@ -8,6 +8,12 @@ nrack is a single-player GPU cluster simulator for desktop and phone. The hardwa
 
 [Watch the 78-second walkthrough](https://youtu.be/coUMW-PIQkM) · [Try the 27-second challenge](https://www.youtube.com/shorts/_TiHX_KlhRI)
 
+## Choose a look
+
+Switch at the top of the main menu. **Realistic** is the default with carbon-black cases, silver panels and colored cables. **Classic** keeps the original navy and teal. **Ember** gives the room warm lighting and bronze hardware. The choice applies to 2D, 3D, terminal, replays and score cards.
+
+You can change your mind mid-run. Select the **nrack logo**, choose a look and resume. The setting stays in your browser on this site.
+
 ## Your first shift
 
 1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 19 levels.

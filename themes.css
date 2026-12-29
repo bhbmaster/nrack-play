@@ -1,0 +1,95 @@
+/* The original colors are the fallbacks in the component sheets. The two
+   hardware finishes share roles so Classic can keep every original shade. */
+:root[data-theme=realistic]{
+  --bg:#090a0b;--panel:#151719;--ink:#f6f7f8;--soft:#adb2b8;--line:#34373b;--fill:#24272a;
+  --aqua:#f2f4f5;--blue:#c6d4e2;--sun:#ffcb6b;--hot:#ff887f;
+  --well:#0c0d0f;--beam:#121416;--card:#1d1f22;--raised:#282b2e;--divider:#313438;
+  --stroke:#41454a;--outline:#60656a;--muted:#afb4ba;--secondary:#c8cdd1;--strong:#f2f4f5;
+  --inverse:#0d0e10;--accent-hover:#fff;--accent-bg:#2b2f33;--accent-border:#555a60;
+  --accent-line:#bfc6cc;--accent-text:#f7f8fa;--pop:#8f999f;--success:#83df9d;
+  --board-base:#0d0f10;--board-grid:#313438;--board-glow:#53575b26;
+  --hero-base:#131517;--hero-light:#66707830;--rim:#ffffff0f;
+  --glass:#101214f2;--scrim:#0d0e11df;--halo:#e4eaef1f;--halo-soft:#ffffff09;
+  --port-light:#e7f4ffe3;--gpu-light:#e0f2ff1c;--led:#63f989;
+}
+:root[data-theme=ember]{
+  --bg:#110e0c;--panel:#201a16;--ink:#fff4e4;--soft:#c7b4a5;--line:#49382e;--fill:#342921;
+  --aqua:#ffc778;--blue:#f3cfad;--sun:#ffb45c;--hot:#ff8879;
+  --well:#15100d;--beam:#1b1512;--card:#291f1a;--raised:#3a2a21;--divider:#45352b;
+  --stroke:#614636;--outline:#8c6b52;--muted:#cfb5a1;--secondary:#e7cdb9;--strong:#fff1e2;
+  --inverse:#231408;--accent-hover:#ffdc9a;--accent-bg:#432b19;--accent-border:#885528;
+  --accent-line:#ed9c52;--accent-text:#ffdaa3;--pop:#c08254;--success:#a4e2ae;
+  --board-base:#18110d;--board-grid:#423025;--board-glow:#a45b2e24;
+  --hero-base:#221810;--hero-light:#c3672830;--rim:#ffd6b615;
+  --glass:#1a130ff2;--scrim:#160e0ade;--halo:#ff9b3d26;--halo-soft:#ffb36d0c;
+  --port-light:#ffba6fe3;--gpu-light:#ffbc562e;--led:#ffb64a;
+}
+:root:is([data-theme=realistic],[data-theme=ember]){
+  --caution-text:#ffdda0;--caution-bg:#302718;--caution-edge:#70532c;
+  --danger:#ff746d;--alert-text:#ffb5ae;--alert-bg:#331c1b;--alert-edge:#863e37;
+  --shadow:#000b;--cable-light:#0008;
+}
+:root:not([data-theme=classic]) :is(.play,.console,.side,.modes button,dialog:not(#welcome)){
+  box-shadow:inset 0 1px var(--rim),0 10px 26px #0002;
+}
+:root:not([data-theme=classic]) #welcome{
+  background:radial-gradient(ellipse at 71% 41%,var(--hero-light),transparent 50%),
+    linear-gradient(130deg,var(--hero-base),var(--bg) 72%);
+}
+:root[data-theme=realistic] .hero em{
+  background:linear-gradient(#fff 25%,#a8b0b9);background-clip:text;color:transparent;
+}
+@media(forced-colors:active){:root[data-theme=realistic] .hero em{background:none;color:CanvasText}}
+:root:not([data-theme=classic]) #welcome .modes button{
+  background:linear-gradient(138deg,var(--card),var(--beam));
+}
+:root:not([data-theme=classic]) #welcome .modes button .ico:first-child{color:var(--aqua)}
+:root:not([data-theme=classic]) :is(.state.ok,.list small.fine,.baseline b,.proofpass,.restored b,.restored .ok,.proofhead b){
+  color:var(--success)
+}
+:root:not([data-theme=classic]) :is(.term .result,.term .cmd){font-weight:650}
+:root:not([data-theme=classic]) :is(.boot .prompt::before,.term .result::before){color:var(--success)}
+:root:not([data-theme=classic]) .term .bad .result::before{color:var(--danger)}
+:root:not([data-theme=classic]) .menu-actions .go{
+  background:linear-gradient(var(--accent-hover),var(--aqua));box-shadow:0 2px 18px var(--halo)
+}
+@media(hover:hover){
+  :root:not([data-theme=classic]) #welcome .modes button:hover{background:var(--raised);border-color:var(--outline)}
+}
+
+/* The swatches show the surface and highlight of each theme, even when inactive. */
+#welcome .themes{
+  display:flex;gap:3px;padding:3px;background:var(--well,#0c1524);border:1px solid var(--line);
+  border-radius:24px;margin-inline:16px auto;
+}
+#welcome .themes button{
+  padding:7px 12px;min-height:36px;justify-content:center;gap:7px;white-space:nowrap;
+  border:1px solid transparent;color:var(--soft);font-weight:600;
+}
+#welcome .themes button[aria-pressed=true]{
+  color:var(--ink);background:var(--accent-bg,#1b4045);border-color:var(--accent-border,#367176);
+}
+#welcome .themes button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+#welcome .themes button:hover{color:var(--ink)}
+.themes i{
+  width:15px;height:15px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--chip) 49%,var(--chip-ink) 51%);
+  box-shadow:0 0 0 1px #ffffff47,inset 0 0 0 1px #0002;
+}
+[data-theme-choice=realistic]{--chip:#272a2c;--chip-ink:#f4f5f6}
+[data-theme-choice=classic]{--chip:#294a78;--chip-ink:#66eed4}
+[data-theme-choice=ember]{--chip:#763911;--chip-ink:#ffbf6b}
+@media(max-width:980px){
+  #welcome .lobby-tools button:not([data-open=who]) span{display:none}
+  #welcome .themes{margin-inline:12px auto}
+  #welcome .themes button{padding-inline:10px}
+}
+@media(max-width:800px){
+  #welcome .lobby-top{flex-wrap:wrap;row-gap:10px}
+  #welcome .themes{order:3;margin:0;width:100%}
+  #welcome .themes button{flex:1;min-height:38px;padding-inline:4px}
+}
+@media(max-width:380px){
+  #welcome .themes button{gap:5px;font-size:12px}
+  .themes i{width:12px;height:12px}
+}

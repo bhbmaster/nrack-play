@@ -1,19 +1,19 @@
 /* The board lights use simulated activity, never physical temperature. */
 .rack-lens{
   display:flex;align-items:center;gap:12px;flex:0 0 auto;padding:4px 14px;
-  background:#101f34;border-top:1px solid #293b54;color:#c6d9ee;
+  background:var(--beam,#101f34);border-top:1px solid var(--divider,#293b54);color:var(--secondary,#c6d9ee);
   font:600 12px/1.38 Inter,system-ui,sans-serif
 }
 .rack-scale,.rack-alarm{display:flex;align-items:center;gap:7px}
 .rack-scale{flex-shrink:0}
 .rack-scale i{width:64px;height:6px;border-radius:6px;background:linear-gradient(to right,#5285ea,#53d3ea,#66eac4,#ffb653,#ff873e)}
-.rack-alarm{color:#ffabc1}
+.rack-alarm{color:var(--alert-text,#ffabc1)}
 .rack-alarm:empty{display:none}
-.rack-alarm::before{content:"!";display:grid;place-items:center;color:#0a1a2b;background:#ff81a5;border-radius:50%;font:800 10px/1 Inter,sans-serif;width:14px;height:14px;flex:none}
-#svg .fault-path{stroke:#ff81a5;stroke-dasharray:12 5}
-#svg .alarm-cat{filter:drop-shadow(0 3px 3px #051129ba)}
+.rack-alarm::before{content:"!";display:grid;place-items:center;color:var(--inverse,#0a1a2b);background:var(--danger,#ff81a5);border-radius:50%;font:800 10px/1 Inter,sans-serif;width:14px;height:14px;flex:none}
+#svg .fault-path{stroke:var(--danger,#ff81a5);stroke-dasharray:12 5}
+#svg .alarm-cat{filter:drop-shadow(0 3px 3px var(--shadow,#051129ba))}
 #svg .rotor{transform-origin:0 0}
-.rack-labels .fault-tag{border-color:#ff81a5;color:#ffd8e3;background:#491b32ee}
+.rack-labels .fault-tag{border-color:var(--danger,#ff81a5);color:var(--alert-text,#ffd8e3);background:var(--alert-bg,#491b32ee)}
 @media(max-width:520px){
   .rack-lens{font-size:11px;padding:5px 9px;gap:8px}
   .rack-scale i{width:32px}

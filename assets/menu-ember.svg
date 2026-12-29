@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="370" viewBox="0 0 480 370">
+  <defs>
+    <!-- Satin sheet, machined edges and recessed graphite panels. -->
+    <linearGradient id="sheet" x1=".12" y1="0" x2=".74" y2="1">
+      <stop stop-color="#ffd4a1"/><stop offset=".12" stop-color="#a98363"/>
+      <stop offset=".36" stop-color="#7c6049"/><stop offset=".78" stop-color="#33271e"/><stop offset="1" stop-color="#68503d"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#785d47"/><stop offset=".14" stop-color="#dcab81"/><stop offset=".19" stop-color="#ffd5a1"/>
+      <stop offset=".25" stop-color="#7d614a"/><stop offset=".65" stop-color="#31261d"/><stop offset=".82" stop-color="#4c3b2d"/>
+      <stop offset=".91" stop-color="#c49973"/><stop offset="1" stop-color="#31261d"/>
+    </linearGradient>
+    <linearGradient id="box" x2="0" y2="1">
+      <stop stop-color="#e5b287"/><stop offset=".04" stop-color="#574433"/><stop offset=".11" stop-color="#3b2e23"/>
+      <stop offset=".62" stop-color="#1d1611"/><stop offset=".91" stop-color="#2e241b"/><stop offset="1" stop-color="#0b0907"/>
+    </linearGradient>
+    <linearGradient id="wall" x1=".72" y1="0" x2=".18" y2="1">
+      <stop stop-color="#624c39"/><stop offset=".26" stop-color="#33271e"/><stop offset=".64" stop-color="#221a14"/><stop offset="1" stop-color="#0b0806"/>
+    </linearGradient>
+    <linearGradient id="blade" x2="0" y2="1">
+      <stop stop-color="#ffe7af"/><stop offset=".06" stop-color="#b18968"/><stop offset=".25" stop-color="#765c46"/>
+      <stop offset=".66" stop-color="#3e3024"/><stop offset=".9" stop-color="#18130e"/><stop offset="1" stop-color="#8c6d53"/>
+    </linearGradient>
+    <linearGradient id="glint">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".37" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset=".64" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="backlight">
+      <stop stop-color="#fa8030" stop-opacity=".45"/><stop offset=".62" stop-color="#bb6526" stop-opacity=".19"/><stop offset="1" stop-color="#c27543" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor">
+      <stop stop-color="#ffb66c" stop-opacity=".64"/><stop offset=".65" stop-color="#d56922" stop-opacity=".22"/><stop offset="1" stop-color="#d56922" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#000"/><stop offset=".71" stop-color="#000" stop-opacity=".93"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="green">
+      <stop stop-color="#fff6cf"/><stop offset=".12" stop-color="#ffde90"/><stop offset=".22" stop-color="#ff930e" stop-opacity=".72"/>
+      <stop offset=".45" stop-color="#ff7b0d" stop-opacity=".21"/><stop offset="1" stop-color="#ff7b0d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber">
+      <stop stop-color="#fffde5"/><stop offset=".13" stop-color="#ffd379"/><stop offset=".24" stop-color="#ffa130" stop-opacity=".84"/>
+      <stop offset=".48" stop-color="#ff9226" stop-opacity=".22"/><stop offset="1" stop-color="#ff9021" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="holes" width="3.4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#0a0806" d="M0 0h1.6v1.8H0zM1.7 2h1.6v1.8H1.7z"/>
+    </pattern>
+    <pattern id="fins" width="3" height="20" patternUnits="userSpaceOnUse">
+      <path d="M.6 0v20" stroke="#68503d" stroke-width=".72"/>
+      <path d="M2 0v20" stroke="#030202" stroke-width="1.7"/>
+    </pattern>
+    <pattern id="rail" width="4" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 2h4v3H0z" fill="#050403"/><path d="M0 5h4" stroke="#a37f60" stroke-width=".5"/>
+    </pattern>
+    <circle id="ok" r="7.2" fill="url(#green)"/>
+    <circle id="io" r="7.2" fill="url(#amber)"/>
+    <g id="screw">
+      <circle r="1.6" fill="#070504" stroke="#d3a47c" stroke-width=".55"/><path d="m-.8.8 1.6-1.6" stroke="#b38b69" stroke-width=".7"/>
+    </g>
+    <g id="fan">
+      <circle r="16" fill="#0b0907" stroke="#a48061" stroke-width=".9"/>
+      <g fill="none" stroke="#534131" stroke-width="1.1">
+        <circle r="14"/><circle r="11"/><circle r="8"/><circle r="5"/>
+        <path d="m-11-11 22 22m0-22-22 22" stroke="#8d6e53" stroke-width="1.5"/>
+      </g>
+      <circle r="3.7" fill="url(#blade)"/>
+    </g>
+    <g id="cabinet">
+      <!-- Side door and rails -->
+      <g transform="matrix(1 -.677 0 1 150 36)">
+        <path d="M0 0h65v245H0z" fill="url(#wall)" stroke="#785d46" stroke-width="1.1"/>
+        <path d="M6 9h53v227H6z" fill="#1d1611" stroke="#040302" stroke-width="2"/>
+        <path d="M7 10h51v225H7z" fill="url(#wall)"/>
+        <path d="M7 10h51v225H7z" fill="url(#holes)"/>
+        <path d="M7 10h51v225H7" fill="none" stroke="#b78e6b" stroke-width=".7"/>
+        <path d="M11 11h4v221h-4zM50 11h4v221h-4z" fill="#1d1611" opacity=".68"/>
+        <path d="M3 0v244M62 0v244" stroke="#070504" stroke-width="2"/>
+        <path d="M4 0v178M63 0v102" stroke="#8f6f54" stroke-width=".7"/>
+        <rect x="46" y="95" width="7" height="40" rx="2" fill="#070504" stroke="#82654d"/>
+        <rect x="47" y="97" width="4" height="35" rx="1.6" fill="url(#edge)"/>
+        <use xlink:href="#screw" x="49" y="101"/>
+        <path d="M0 245h65v6H0z" fill="#0f0c09" stroke="#4a392b"/>
+      </g>
+      <g transform="matrix(1 .24 0 1 0 0)">
+        <rect width="150" height="245" rx="1" fill="url(#sheet)" stroke="#c99c76" stroke-width="1.5"/>
+        <path d="M3 3h144v239H3z" fill="#070504" stroke="#000" stroke-width="1.8"/>
+        <path d="M0 2h6v240H0zM144 2h6v240h-6z" fill="url(#edge)"/>
+        <path d="M6 6h4v230H6zM140 6h4v230h-4z" fill="url(#rail)"/>
+        <path d="M0 245h150v6H0z" fill="#140f0c" stroke="#5e4937"/>
+        <path d="M6 246h138" stroke="url(#glint)" stroke-width="2"/>
+        <path d="M4 5h142v8H4zM4 234h142v8H4z" fill="url(#box)"/>
+        <path d="M16 8h102M16 238h102" stroke="url(#glint)" stroke-width=".9"/>
+        <use xlink:href="#screw" x="10" y="9"/><use xlink:href="#screw" x="140" y="9"/>
+        <use xlink:href="#screw" x="10" y="238"/><use xlink:href="#screw" x="140" y="238"/>
+      </g>
+      <!-- Paired roof vents with fan guards -->
+      <path d="M0 0 65-44 215-8 150 36Z" fill="url(#sheet)" stroke="#d6a77e" stroke-linejoin="round"/>
+      <g transform="matrix(1 .24 -1 .677 65 -44)">
+        <rect x="6" y="5" width="138" height="55" rx="2" fill="url(#wall)" stroke="#cb9e77" stroke-width=".9"/>
+        <rect x="10" y="9" width="130" height="47" rx="2" fill="url(#holes)" stroke="#090705"/>
+        <use xlink:href="#fan" transform="translate(34 32) scale(1.18)"/>
+        <use xlink:href="#fan" transform="translate(75 32) scale(1.18)"/>
+        <use xlink:href="#fan" transform="translate(116 32) scale(1.18)"/>
+        <path d="M4 2h142M4 62h142" stroke="#ffdba6" stroke-opacity=".55" stroke-width="1.3"/>
+      </g>
+      <path d="M0 0 150 36 215-8" fill="none" stroke="#f3bd8f" stroke-width="1.45"/>
+      <path d="M0 0 150 36" stroke="url(#glint)" stroke-width="2.2"/>
+    </g>
+    <g id="port">
+      <rect x="-8" y="-5.8" width="16" height="11.6" rx="1" fill="url(#blade)" stroke="#040302"/>
+      <path d="M-6-4H6v7H-6z" fill="#050403"/><path d="M-4 1h8" stroke="#b78e6b" stroke-width="1.2"/>
+      <use xlink:href="#ok" x="-4" y="8"/>
+    </g>
+    <g id="network">
+      <rect x="8" y="15" width="134" height="24" rx="1" fill="url(#box)"/>
+      <use xlink:href="#port" x="20" y="26"/><use xlink:href="#port" x="38" y="26"/>
+      <use xlink:href="#port" x="56" y="26"/><use xlink:href="#port" x="75" y="26"/>
+      <use xlink:href="#port" x="94" y="26"/><use xlink:href="#port" x="112" y="26"/>
+      <use xlink:href="#port" x="130" y="26"/>
+      <use xlink:href="#io" x="42" y="34"/><use xlink:href="#io" x="116" y="34"/>
+    </g>
+    <g id="handle">
+      <rect width="10" height="23" rx="2" fill="#080605"/>
+      <rect x="1" y="1" width="8" height="20" rx="1.4" fill="url(#edge)" stroke="#cd9f78" stroke-width=".6"/>
+      <path d="M3 5h4v12H3z" fill="#0f0c09"/>
+      <path d="M4 6v10" stroke="#785d47"/>
+    </g>
+    <g id="compute">
+      <rect x="8" width="134" height="36" rx="1.4" fill="url(#box)" stroke="#0b0806" stroke-width=".7"/>
+      <path d="M10 1h130v4H10z" fill="url(#blade)"/>
+      <path d="M13 1h124" stroke="url(#glint)" stroke-width="1.2"/>
+      <rect x="23" y="6" width="104" height="23" rx="1.5" fill="#090705" stroke="#534131"/>
+      <rect x="25" y="8" width="100" height="19" fill="url(#fins)"/>
+      <path d="M49 7v21M74 7v21M99 7v21" stroke="#140f0c" stroke-width="2.4"/>
+      <rect x="30" y="12" width="21" height="10" rx="1" fill="#1f1812" stroke="#977559" stroke-width=".5"/>
+      <path d="M34 15h4v4h-4z" fill="#f09530"/><path d="M40 16h7m-7 2h4" stroke="#ae8867" stroke-width=".7"/>
+      <use xlink:href="#handle" x="11" y="6"/><use xlink:href="#handle" x="129" y="6"/>
+      <path d="M13 32h14m4 0h50" stroke="#785d47" stroke-width=".9"/>
+      <use xlink:href="#ok" x="111" y="32"/><use xlink:href="#ok" x="118" y="32"/>
+      <path d="M123 32h6" stroke="#80634b" stroke-width="2.2"/>
+    </g>
+    <g id="drive">
+      <rect width="14.4" height="30" rx="1" fill="url(#sheet)" stroke="#0b0907"/>
+      <rect x="1.7" y="2" width="11" height="20" rx="1" fill="#140f0c"/>
+      <path d="M4 5h6v13H4z" fill="url(#edge)"/>
+      <path d="M4 20h6" stroke="#8d6e53" stroke-width=".8"/>
+      <rect x="2" y="23" width="10" height="5" rx="1" fill="#0a0806"/>
+      <use xlink:href="#ok" x="7" y="25.5"/>
+    </g>
+    <g id="flash">
+      <rect x="8" width="134" height="36" rx="1" fill="url(#box)"/>
+      <use xlink:href="#drive" x="12" y="3"/><use xlink:href="#drive" x="28" y="3"/>
+      <use xlink:href="#drive" x="44" y="3"/><use xlink:href="#drive" x="60" y="3"/>
+      <use xlink:href="#drive" x="76" y="3"/><use xlink:href="#drive" x="92" y="3"/>
+      <use xlink:href="#drive" x="108" y="3"/><use xlink:href="#drive" x="124" y="3"/>
+    </g>
+    <g id="racked">
+      <use xlink:href="#cabinet"/>
+      <g transform="matrix(1 .24 0 1 0 0)">
+        <use xlink:href="#network"/>
+        <use xlink:href="#compute" y="42"/><use xlink:href="#compute" y="80"/>
+        <use xlink:href="#compute" y="118"/><use xlink:href="#compute" y="156"/>
+        <use xlink:href="#flash" y="194"/>
+        <use xlink:href="#io" x="132" y="74"/><use xlink:href="#io" x="132" y="188"/>
+      </g>
+    </g>
+    <!-- Molded cable boots and insulated conductor jackets -->
+    <g id="boot">
+      <rect x="-7.8" y="-5" width="15.6" height="10" rx="1.6" fill="url(#blade)" stroke="#070504"/>
+      <rect x="-5.2" y="-2.5" width="10.4" height="12.5" rx="1.6" fill="url(#edge)" stroke="#0a0806"/>
+      <path d="M-4 2H4m-8 2H4m-8 2H4" stroke="#120e0b" stroke-width=".9"/>
+      <path d="M-4 9H4" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <g id="leads" fill="none" stroke-linecap="round">
+      <path d="M97 132C98 190 151 188 154 104M84.4 129C85 206 170 217 172 109"/>
+      <path d="M264 131C265 206 372 204 383 132M246 127C251 232 393 221 395.6 129"/>
+    </g>
+    <linearGradient id="ib-jacket" x2=".95" y2=".12">
+      <stop offset="0%" stop-color="#b75712"/><stop offset="14%" stop-color="#ffdb95"/><stop offset="40%" stop-color="#fb9e39"/><stop offset="66%" stop-color="#b65712"/><stop offset="100%" stop-color="#ffb353"/>
+    </linearGradient>
+    <linearGradient id="storage" x2=".95" y2=".12">
+      <stop offset="0%" stop-color="#146b61"/><stop offset="14%" stop-color="#86ebd4"/><stop offset="40%" stop-color="#40bba8"/><stop offset="66%" stop-color="#246863"/><stop offset="100%" stop-color="#54bca5"/>
+    </linearGradient>
+    <linearGradient id="loom" x1="0" y1="0" x2=".9" y2=".1">
+      <stop stop-color="#2d231b"/><stop offset=".15" stop-color="#574433"/><stop offset=".5" stop-color="#17120e"/>
+      <stop offset=".77" stop-color="#644e3b"/><stop offset="1" stop-color="#231b14"/>
+    </linearGradient>
+    <g id="wires">
+      <g fill="none" stroke-linecap="round">
+        <use xlink:href="#leads" stroke="#000" stroke-width="8.5" y="4" opacity=".74"/>
+        <use xlink:href="#leads" stroke="#070504" stroke-width="8"/>
+        <use xlink:href="#leads" stroke="url(#loom)" stroke-width="6.7"/>
+        <path stroke="url(#ib-jacket)" stroke-width="6.5" d="M97 132C98 190 151 188 154 104"/>
+        <path stroke="url(#storage)" stroke-width="6.5" d="M264 131C265 206 372 204 383 132"/>
+        <use xlink:href="#leads" stroke="#ffdaba" stroke-opacity=".6" stroke-width="1.25" transform="translate(-1.1 -1.55)"/>
+        <use xlink:href="#leads" stroke="#070504" stroke-opacity=".44" stroke-width="1.4" transform="translate(1.1 1.8)"/>
+        <use xlink:href="#leads" stroke="#fff" stroke-width=".75" stroke-opacity=".24" stroke-dasharray=".42 1.85" y="-.42"/>
+      </g>
+      <g color="#ff9523">
+        <use xlink:href="#boot" x="154" y="98"/><use xlink:href="#boot" x="172" y="102"/>
+        <use xlink:href="#boot" transform="translate(97 128.3) scale(.75)"/>
+        <use xlink:href="#boot" transform="translate(84.4 125.3) scale(.75)"/>
+      </g>
+      <g color="#ffc271">
+        <use xlink:href="#boot" x="246" y="120"/><use xlink:href="#boot" x="264" y="124"/>
+        <use xlink:href="#boot" transform="translate(383 128.3) scale(.75)"/>
+        <use xlink:href="#boot" transform="translate(395.6 125.3) scale(.75)"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="239" cy="173" rx="239" ry="168" fill="url(#backlight)"/>
+  <ellipse cx="240" cy="281" rx="244" ry="79" fill="url(#floor)"/>
+  <ellipse cx="117" cy="270" rx="115" ry="43" fill="url(#shade)"/>
+  <ellipse cx="363" cy="270" rx="115" ry="43" fill="url(#shade)"/>
+  <g transform="translate(18 91) scale(.706)">
+    <use xlink:href="#cabinet"/>
+    <g transform="matrix(1 .24 0 1 0 0)">
+      <use xlink:href="#network"/>
+      <use xlink:href="#flash" y="42"/><use xlink:href="#flash" y="80"/><use xlink:href="#flash" y="118"/>
+      <use xlink:href="#flash" y="156"/><use xlink:href="#flash" y="194"/>
+      <use xlink:href="#io" x="67" y="145.5"/><use xlink:href="#io" x="99" y="221.5"/>
+    </g>
+  </g>
+  <g transform="translate(462 91) scale(-.706 .706)">
+    <use xlink:href="#racked"/>
+  </g>
+  <ellipse cx="240" cy="316" rx="138" ry="51" fill="url(#shade)"/>
+  <use xlink:href="#racked" transform="translate(134 67)"/>
+  <use xlink:href="#wires"/>
+</svg>
