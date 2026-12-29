@@ -6,6 +6,8 @@ A training job uses eight GPUs, but they're busy only 60% of the time. Are the d
 
 nrack is a single-player GPU cluster simulator for desktop and phone. The hardware, terminal commands, costs and team messages are simulated. You can play without installing software or creating an account.
 
+[Watch the 78-second walkthrough](https://youtu.be/coUMW-PIQkM) · [Try the 27-second challenge](https://www.youtube.com/shorts/_TiHX_KlhRI)
+
 ## Your first shift
 
 1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 12 levels.
@@ -25,18 +27,22 @@ Select the **nrack logo** to pause and return to the menu. **Sound** controls th
 
 ## Accounts and privacy
 
-[Firebase Hosting](https://nrack-play.web.app/) supports Google or username and password sign-in. These create separate profiles. Save your username and password in a password manager. Username accounts have no email reset. If you want account recovery, choose Google.
+[Firebase Hosting](https://nrack-play.web.app/) supports Google or username and password sign-in. Save your username and password in a password manager.
+
+**Set up recovery before you forget your password.** Sign in with your username, open **Account → Set up recovery**, verify your password and select **Link Google for recovery**. Choose a Google account you control that has no other nrack profile. This gives it access to the same scores and lets it reset your password.
+
+If you forget your password, select **Sign in → Forgot password? → Sign in with linked Google**, then **Reset with Google**. Enter a new password twice and verify the linked Google account. If you still know your password, use **Account → Change password**. An unlinked Google login opens a separate profile. A username with no prior link has no reset method.
 
 Campaign scores, play counts, encountered faults, achievements and interview progress sync when signed in. Unfinished runs and daily records stay in the current browser. Guest saves are separate. The [GitHub Pages mirror](https://bhbmaster.github.io/nrack-play/) supports local guest play. Its saves stay on that site. Clearing site data can erase local progress.
 
-Firebase handles sign-in and stores synced scores. The operator can see account and score information. The private operator dashboard shows activity estimates, campaign statistics and pseudonymous rankings. [Public visitor counts](https://nrack-play.web.app/?stats) use Abacus and a local browser flag. They are approximate. The game sends no player ID, score or terminal history to the counter. Do Not Track and Global Privacy Control suppress counting.
+Firebase handles sign-in and stores synced scores. The operator can see account and score information. Encrypted daily backups keep up to 30 snapshots of synced game progress and account metadata including email addresses. Passwords, password hashes and login sessions are excluded. The private operator dashboard shows activity estimates, campaign statistics and pseudonymous rankings. [Public visitor counts](https://nrack-play.web.app/?stats) use Abacus and a local browser flag. They are approximate. The game sends no player ID, score or terminal history to the counter. Do Not Track and Global Privacy Control suppress counting.
 
 ## How the repositories fit together
 
 | Repository | Purpose |
 | --- | --- |
 | `bhbmaster/nrack` · private | The main project holds readable source, development history, internal guides, tests and build tools. |
-| [bhbmaster/nrack-play](https://github.com/bhbmaster/nrack-play) · public | This repository contains the playable export. GitHub Pages serves `main`. The same build is deployed separately to Firebase Hosting. |
+| [bhbmaster/nrack-play](https://github.com/bhbmaster/nrack-play) · public | This repository contains the playable export and [finished videos](https://github.com/bhbmaster/nrack-play/tree/main/videos). GitHub Pages serves `main`. The same build is deployed separately to Firebase Hosting. |
 
 Public history starts with the minified v0.7.1 export. Each [game release](https://github.com/bhbmaster/nrack-play/releases) contains the playable bundle, HTML, styles, assets and license notices. The build leaves out source maps and development hooks. The game runs in the browser, so its delivered files are visible.
 

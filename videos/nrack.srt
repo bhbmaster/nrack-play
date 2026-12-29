@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:01,583
+Eight GPUs.
+
+2
+00:00:01,583 --> 00:00:03,000
+One training job.
+
+3
+00:00:03,000 --> 00:00:04,333
+And forty percent of the time,
+
+4
+00:00:04,333 --> 00:00:05,542
+they're just sitting there.
+
+5
+00:00:05,583 --> 00:00:07,250
+Would you buy faster storage,
+
+6
+00:00:07,250 --> 00:00:08,333
+swap the switch,
+
+7
+00:00:08,333 --> 00:00:09,542
+or open the terminal?
+
+8
+00:00:09,583 --> 00:00:10,875
+This is nrack,
+
+9
+00:00:10,875 --> 00:00:12,083
+a game where you learn how
+
+10
+00:00:12,083 --> 00:00:14,125
+NVIDIA GPU infrastructure
+
+11
+00:00:14,125 --> 00:00:15,417
+works by fixing it.
+
+12
+00:00:15,458 --> 00:00:17,792
+Wire up a cluster in 2D.
+
+13
+00:00:17,792 --> 00:00:18,500
+Follow the data
+
+14
+00:00:18,500 --> 00:00:19,500
+from the flash array
+
+15
+00:00:19,500 --> 00:00:21,125
+to the GPU node.
+
+16
+00:00:21,167 --> 00:00:22,500
+Switch to 3D,
+
+17
+00:00:22,500 --> 00:00:23,750
+walk between the racks,
+
+18
+00:00:23,750 --> 00:00:25,375
+and see where those cables go.
+
+19
+00:00:25,417 --> 00:00:27,208
+Let's open that terminal.
+
+20
+00:00:27,208 --> 00:00:28,417
+Every training step spends
+
+21
+00:00:28,417 --> 00:00:30,208
+a hundred and seven milliseconds
+
+22
+00:00:30,208 --> 00:00:31,375
+waiting for images.
+
+23
+00:00:31,417 --> 00:00:32,833
+Try synthetic data,
+
+24
+00:00:32,833 --> 00:00:34,833
+already in GPU memory.
+
+25
+00:00:34,833 --> 00:00:36,250
+Now we're flying.
+
+26
+00:00:36,250 --> 00:00:38,542
+Sixteen thousand images a second.
+
+27
+00:00:38,583 --> 00:00:39,958
+Can the storage keep up?
+
+28
+00:00:39,958 --> 00:00:40,833
+Easily.
+
+29
+00:00:40,833 --> 00:00:42,542
+It can feed sixty thousand.
+
+30
+00:00:42,583 --> 00:00:44,292
+But look at the CPU.
+
+31
+00:00:44,292 --> 00:00:46,333
+Every image decoder is maxed out,
+
+32
+00:00:46,333 --> 00:00:47,917
+while eighty cores sit idle.
+
+33
+00:00:47,958 --> 00:00:50,208
+Let's double the workers per GPU.
+
+34
+00:00:50,208 --> 00:00:51,250
+Four to eight.
+
+35
+00:00:51,250 --> 00:00:52,542
+There's our hundred percent!
+
+36
+00:00:52,583 --> 00:00:53,875
+One last check.
+
+37
+00:00:53,875 --> 00:00:55,042
+Run the timer again
+
+38
+00:00:55,042 --> 00:00:56,125
+on real images.
+
+39
+00:00:56,125 --> 00:00:57,250
+Zero wait.
+
+40
+00:00:57,250 --> 00:00:58,792
+Now you've proved the fix.
+
+41
+00:00:58,833 --> 00:01:00,167
+Across twelve levels,
+
+42
+00:01:00,167 --> 00:01:02,208
+track down a slow network link,
+
+43
+00:01:02,208 --> 00:01:04,000
+juggle GPU memory,
+
+44
+00:01:04,000 --> 00:01:05,417
+and handle a night shift
+
+45
+00:01:05,417 --> 00:01:06,500
+full of alarms.
+
+46
+00:01:06,542 --> 00:01:07,917
+Prepping for an interview?
+
+47
+00:01:07,917 --> 00:01:09,542
+Try explaining which measurement
+
+48
+00:01:09,542 --> 00:01:10,708
+changed your mind.
+
+49
+00:01:10,708 --> 00:01:12,208
+Then compare your answer.
+
+50
+00:01:12,250 --> 00:01:13,583
+Play nrack for free
+
+51
+00:01:13,583 --> 00:01:14,625
+in your browser.
+
+52
+00:01:14,625 --> 00:01:15,542
+See if you can solve
+
+53
+00:01:15,542 --> 00:01:17,000
+the next one without a hint.
