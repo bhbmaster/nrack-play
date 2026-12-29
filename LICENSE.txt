@@ -10,9 +10,11 @@ Third-party materials remain subject to their own terms.
 Permitted use
 
 You may play nrack for personal, noncommercial purposes, including
-individual study, at https://bhbmaster.github.io/nrack-play/. You may
-share that link. This permission includes the copies your browser makes
-in the ordinary course of playing the game.
+individual study, at https://nrack-play.web.app/,
+https://nrack-play.firebaseapp.com/ or https://bhbmaster.github.io/nrack-play/.
+You may share those links and the result summaries and cards generated
+by the game's Share feature. This permission includes the copies your
+browser makes in the ordinary course of playing the game.
 
 Other uses
 

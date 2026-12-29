@@ -1,0 +1,20 @@
+/* Player profile, sign-in and signup share one keyboard-accessible dialog. */
+#accountDialog{max-width:440px;max-height:92dvh}
+#accountDialog .dh{padding:12px 18px}
+#accountDialog .icon{font-size:26px}
+#accountDialog .db{gap:14px;font-size:14px}
+#accountDialog form,#accountDialog label{display:grid;gap:10px}
+#accountDialog label{font-weight:600;gap:6px}
+#accountDialog input{border-radius:9px;padding:10px 12px;background:var(--bg);border:1px solid #49617f;font-size:16px;font-weight:450;width:100%}
+#accountDialog .db button{min-height:46px;text-align:center;font-weight:650}
+#accountDialog small{color:#b1bfd4;font-size:13px;line-height:1.45}
+#accountDialog #accountWarning{color:var(--sun)}
+#accountDialog #accountMode{border-color:transparent;color:var(--aqua)}
+#accountDialog .account-rule{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px}
+#accountDialog .account-rule::before,#accountDialog .account-rule::after{content:"";height:1px;background:var(--line);flex:auto}
+#accountDialog #accountGoogle{color:#15233a;background:#f3f6fc}
+#accountDialog #accountGoogle:hover{background:white}
+#accountDialog #accountName{font-size:24px}
+#accountDialog #accountSync{color:var(--aqua)}
+#accountDialog .account-error{color:var(--hot)}
+#accountDialog .account-error:empty,#accountDialog #accountSync:empty{display:none}

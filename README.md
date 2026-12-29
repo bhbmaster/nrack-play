@@ -1,35 +1,49 @@
 # <img src="assets/mark.svg" width="34" alt=""> nrack
 
-**[Play nrack in your browser](https://bhbmaster.github.io/nrack-play/)** · [Visitor stats](https://bhbmaster.github.io/nrack-play/?stats) · [License](LICENSE.txt)
+**[Play nrack](https://nrack-play.web.app/)** · [Guest mirror](https://bhbmaster.github.io/nrack-play/) · [Visitor stats](https://nrack-play.web.app/?stats) · [License](LICENSE.txt)
 
-A training job has eight GPUs and only uses 60% of their capacity. Is the problem in storage, the network or the CPU workers decoding the next batch? Wire the cluster, run a test and prove your fix.
+A training job uses eight GPUs, but they're busy only 60% of the time. Are the drives too slow? Is the network congested? Can the CPUs decode the photos quickly enough? Wire the cluster, run tests and prove what fixed the slowdown.
 
-nrack is a GPU cluster simulation game for desktop and phone. The hardware, workloads and terminal commands are simulated. You can play without installing software or signing in.
+nrack is a single-player GPU cluster simulator for desktop and phone. The hardware, terminal commands, costs and team messages are simulated. You can play without installing software or creating an account.
 
-## Start playing
+## Your first shift
 
-1. Select **Start campaign** on the main menu. In **Sixty percent**, choose **Auto-wire** and start training.
-2. Follow **Goal**, **Now** and **Next**. Take a baseline before you change a setting.
-3. Read the terminal, inspect the hardware in 2D or 3D and try a repair. When speed returns, check the evidence and preview your score before closing the incident.
-4. Check the outcome and score. Select **Review report** for the breakdown or continue to the next level.
+1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 12 levels.
+2. Use **Auto-wire** and start training. Read **Goal**, **Now** and **Next**. Run a baseline test before changing anything.
+3. Inspect hardware in 2D or 3D and follow the heat map. Use the controls or type `help` in the simulated terminal. Try `tail train.log` to check how long training waits for input.
+4. When the GPUs reach 100%, verify the fix. Repeat the step timer after the last change and compare it with a synthetic run. The recovery panel shows missing evidence and the points at stake.
+5. Open the report or replay. Step through each decision and compare GPU use, network traffic, storage latency, power and estimated idle cost. You can save a result card or share the score.
 
-Select the **nrack logo** to pause and return to the main menu. Check your campaign progress, choose any of 12 levels, try the daily challenge, explore the parts guide or practice with 44 timed interview questions.
+Select the **nrack logo** to pause and return to the menu. **Sound** controls the fan ambience, cable clicks, optional typing and alerts.
 
-The browser saves your best scores locally. Unfinished campaign runs stay in this tab until you reload. After a reload, the menu offers the first unplayed level or a replay if you’ve tried all 12.
+## More ways to play
+
+- **Sandbox** lets you build a custom cluster, inject faults and test repairs without scoring. Try **Mystery** to uncover one, two or three faults depending on difficulty.
+- **Daily challenge** starts a new incident at midnight UTC. Beat your score or finish faster to break a tie.
+- **Career** tracks six ranks and twelve achievements. Improve your best scores to move from Junior Technician to Principal Infrastructure Engineer.
+- **Interview practice** offers 44 timed questions. The **Parts guide** explains the hardware.
+
+## Accounts and privacy
+
+[Firebase Hosting](https://nrack-play.web.app/) supports Google or username and password sign-in. These create separate profiles. Save your username and password in a password manager. Username accounts have no email reset. If you want account recovery, choose Google.
+
+Campaign scores, play counts, encountered faults, achievements and interview progress sync when signed in. Unfinished runs and daily records stay in the current browser. Guest saves are separate. The [GitHub Pages mirror](https://bhbmaster.github.io/nrack-play/) supports local guest play. Its saves stay on that site. Clearing site data can erase local progress.
+
+Firebase handles sign-in and stores synced scores. The operator can see account and score information. The private operator dashboard shows activity estimates, campaign statistics and pseudonymous rankings. [Public visitor counts](https://nrack-play.web.app/?stats) use Abacus and a local browser flag. They are approximate. The game sends no player ID, score or terminal history to the counter. Do Not Track and Global Privacy Control suppress counting.
 
 ## How the repositories fit together
 
 | Repository | Purpose |
 | --- | --- |
-| `bhbmaster/nrack` · private | The main project. Development, readable source modules, tests, internal documentation and game releases live here. |
-| [bhbmaster/nrack-play](https://github.com/bhbmaster/nrack-play) · public | This repository. It hosts the playable export on GitHub Pages. Changes reach players when a reviewed export lands on `main`. |
+| `bhbmaster/nrack` · private | The main project holds readable source, development history, internal guides, tests and build tools. |
+| [bhbmaster/nrack-play](https://github.com/bhbmaster/nrack-play) · public | This repository contains the playable export. GitHub Pages serves `main`. The same build is deployed separately to Firebase Hosting. |
 
-The public history starts with the minified v0.7.1 export. Each [game release](https://github.com/bhbmaster/nrack-play/releases) contains the playable bundle, HTML, styles, assets and license notices. The build leaves out source maps and development hooks. The game runs in the browser, so its delivered files are visible.
+Public history starts with the minified v0.7.1 export. Each [game release](https://github.com/bhbmaster/nrack-play/releases) contains the playable bundle, HTML, styles, assets and license notices. The build leaves out source maps and development hooks. The game runs in the browser, so its delivered files are visible.
 
 ## License and credits
 
-© 2026 bhbmaster. All rights reserved. You may play on the official site for personal, noncommercial use and share the game link. Read the [nrack Proprietary License](LICENSE.txt) before reusing any part of the game. To ask for permission, [open an issue](https://github.com/bhbmaster/nrack-play/issues/new) describing your intended use. Issues are public, so omit private details.
+© 2026 bhbmaster. All rights reserved. You may play on the official sites for personal, noncommercial use and share game links and generated result cards. Read the [nrack Proprietary License](LICENSE.txt) before reusing any part of the game. To ask for permission, [open an issue](https://github.com/bhbmaster/nrack-play/issues/new) describing your intended use. Issues are public, so omit private details.
 
 Bundled components keep their own licenses. [three.js](assets/three-LICENSE.txt) uses the MIT License. [Inter](assets/inter-LICENSE.txt) and [Space Grotesk](assets/space-grotesk-LICENSE.txt) use the SIL Open Font License 1.1.
 
-nrack is an independent study game, unaffiliated with NVIDIA. Some rates and prices are estimates.
+nrack is an independent study game, unaffiliated with NVIDIA. Hardware rates and prices include estimates.

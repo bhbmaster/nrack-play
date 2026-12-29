@@ -1,0 +1,109 @@
+/* Navigation shared by the home screen and the simulator. */
+html:has(dialog[open]){overflow:hidden}
+.lobby-tools,.result-tools,#heat,#inbox,#telemetry{display:flex;align-items:center;gap:8px}
+.lobby-tools button{white-space:nowrap}
+.lobby-tools [data-open=who]{background:#15333a;color:var(--aqua);border-color:#265056}
+#welcome .track-label{margin-bottom:7px;justify-content:flex-start;gap:14px}
+#welcome #difficulty{margin-left:auto;border:0;color:var(--blue);min-height:34px;padding:5px 0 5px 7px;font-size:13px}
+#difficulty span{color:inherit;font:inherit}
+#difficulty .ico:last-child{width:14px}
+#saveWarning,#earned{color:var(--sun);font-size:14px}
+#earned{margin-top:-8px}
+#welcome #career .ico:first-child{color:#edacff}
+#welcome #lab .ico:first-child{color:#8bbcff}
+#welcome .modes{gap:12px}
+#welcome .modes button{padding-block:15px}
+#handoff .recap{gap:18px}
+.result-tools button{flex:1;justify-content:center;color:#c5d5ed;font-size:14px;white-space:nowrap}
+.result-tools button .ico{color:var(--aqua)}
+#heat,#telemetry,#inbox{min-height:36px;padding:5px 7px;font-size:13px;font-weight:600;color:#c2cfe3;border-color:transparent;white-space:nowrap}
+#heat .ico{color:var(--sun)}
+#heat[aria-pressed=true]{background:#483524;color:#ffdb95}
+#telemetry{margin-left:auto;color:var(--aqua)}
+.boardfoot #detail,.boardfoot #hardware{margin-left:0}
+#heat:hover,#telemetry:hover,#inbox:hover{background:var(--fill)}
+#inbox{padding:5px;flex:none;gap:4px}
+#inbox[data-unread]{color:var(--aqua)}
+.top #who,.top #audio{padding-inline:8px}
+.top #who .ico{color:var(--aqua)}
+@media(min-width:701px){
+  #welcome .lobby{padding-block:clamp(16px,2.7vh,38px) 12px;gap:clamp(12px,2vh,28px)}
+  #welcome .hero{row-gap:19px}
+  #welcome .menu-art{max-height:clamp(315px,44vh,428px);object-fit:contain}
+  #welcome .hero h2{font-size:clamp(55px,min(6.4vw,9.3vh),84px);margin-block:13px}
+  #welcome .hero p{font-size:clamp(16px,1.3vw,18px)}
+  #welcome .modes button{padding-block:clamp(10px,1.65vh,19px)}
+}
+@media(min-width:901px) and (max-width:1390px){
+  .boardfoot{gap:4px;padding-inline:10px}
+  .boardfoot:has(#wiretools:not([hidden])) .legend{display:none}
+  #telemetry{margin:0}
+  .top #audio span{display:none}
+  .top .end{gap:0}
+}
+@media(min-width:901px) and (max-width:1140px){
+  .end #nums .ico,.end #talk .ico,.end #parts .ico,.end #who .ico,#heat span,.rp-mini .rp-spark{display:none}
+  .top{gap:10px}
+  .top .end button{padding-inline:7px}
+  #heat{padding:4px}
+  .boardfoot{gap:1px}
+}
+@media(max-width:900px){
+  .boardfoot{gap:4px}
+  .boardfoot .legend{display:none}
+  #heat,#telemetry,#inbox{min-height:40px}
+  .boardfoot #telemetry{margin-left:0}
+}
+@media(max-width:700px){
+  .lobby-tools button:not([data-open=who]) span{display:none}
+  #welcome .lobby-tools button{padding-inline:10px;gap:6px;justify-content:center;min-height:40px}
+  #welcome .lobby{gap:16px}
+  #welcome .modes{grid-template-columns:1fr 1fr;gap:9px}
+  #welcome .modes button{align-items:flex-start;flex-direction:column;gap:6px;justify-content:flex-start;padding:13px 11px;font-size:15px;line-height:1.22}
+  #welcome .modes .ico:first-child{height:20px;width:20px}
+  #welcome .modes .ico:last-child{display:none}
+  #welcome .modes small{line-height:1.35;font-size:12px}
+  #welcome .track-label{gap:8px;font-size:14px}
+  #welcome #difficulty{font-size:12px;gap:6px}
+}
+@media(max-width:550px){
+  .boardfoot{flex-wrap:wrap;justify-content:flex-start;gap:1px}
+  #heat span{display:none}
+  #telemetry,#heat{padding-inline:4px}
+  .boardfoot #hardware{padding:3px 4px}
+  .boardfoot #wiretools{margin-inline:auto 0}
+  .boardfoot #wiretools button{min-height:36px}
+  .boardfoot #wiretools .icon{width:31px}
+  .side .cap{gap:4px;padding-inline:10px}
+  #phase{font-size:10px;letter-spacing:.035em}
+  .result-tools button{font-size:13px;padding-inline:4px;gap:6px}
+}
+@media(max-width:405px){
+  #welcome .lobby-tools button .ico{width:17px}
+  .lobby-tools{gap:5px}
+  .boardfoot #wiretools{justify-content:center;flex:1 0 auto}
+  .boardfoot #ports .ico{display:none}
+  .boardfoot #hardware .ico{display:none}
+}
+@media(max-width:359px){
+  #welcome .lobby-tools button[data-open=who] .ico,#difficulty .ico:first-child{display:none}
+  #welcome .lobby-tools button{padding-inline:8px;font-size:12px}
+  #welcome .track-label{font-size:13px;gap:6px}
+  .track-label span{font-size:11px}
+  #welcome .modes button{font-size:14px}
+  .boardfoot #wiretools{flex-basis:100%;gap:14px;border-top:1px solid var(--line)}
+  .boardfoot{justify-content:space-between}
+  .result-tools .ico{display:none}
+}
+@media(max-width:900px){
+  body.guided[data-pane=board] #brief{position:static}
+  body.guided[data-pane=board] .stage.tall:not(.d3){max-height:max(332px,calc(100svh - 528px))}
+  body.guided[data-pane=board] #coachTour{gap:5px}
+}
+@media(min-width:901px){
+  .side #phase{font-size:11px;letter-spacing:.04em}
+}
+@media(min-width:901px) and (max-width:1200px){
+  .side #phase{font-size:10px}
+  .side .cap{gap:5px}
+}

@@ -1,0 +1,47 @@
+/* The guided drill uses the same mission block on both screen sizes. */
+body.guided #brief :is(#nextStep,#coachLatest),
+body[data-difficulty="expert"] :is(#hint,#nextStep,#recovery .skipProof){display:none!important}
+#coachDock{font-size:13px}
+#brief #coachDock button{display:flex;align-items:center;gap:6px;width:auto;min-height:32px;font-weight:650}
+#coachTour{border-top:1px solid #33495c;padding-top:6px;margin-top:8px}
+#coachTour>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#coachHeading{font-weight:700;color:var(--sun);font-size:14px}
+#brief #coachExit{flex:none;font-size:12px;color:#c0d0e0;text-decoration:underline;text-underline-offset:3px}
+#coachText{margin-block:3px 5px;color:#e2ebfa}
+#brief #coachFind{color:var(--aqua)}
+#brief #coachFind:hover,#brief #coachExit:hover{color:white}
+.coach-lit:not(#panel){outline:2px solid var(--sun)!important;outline-offset:3px;box-shadow:0 0 0 6px #ffcf6810}
+.coach-lit:focus-visible:not(#panel){outline-style:dashed!important}
+#coachTip,#coachResult{color:var(--sun);margin-top:6px}
+#coachResult{display:block;font-weight:600}
+#brief #coachLatest{padding-top:6px;margin-top:8px;border-top:1px solid #34465e;max-width:100%;width:100%;font-size:12px;font-weight:500;border-radius:0;color:#c6d4e9}
+#coachLatest b{flex:none}
+#coachLatest span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#coachLatest:hover span{text-decoration:underline}
+#brief #coachLatest[data-tone=warn] b,#coachBody [data-tone=warn] strong{color:var(--hot)}
+#coachBody [data-tone=good] strong{color:var(--aqua)}
+#inbox[data-unread]::after{content:attr(data-unread);border-radius:1em;background:var(--aqua);color:#082c2b;padding:1px 5px;font:700 11px/1.25 var(--mono)}
+#coachModal{max-width:500px}
+#coachModal .dh button{padding:0;width:40px;min-height:40px;text-align:center;font-size:22px}
+#coachBody{padding:18px 20px 22px;display:grid;gap:12px}
+#coachBody p{font-size:14px;line-height:1.5}
+#coachBody article,.coach-choice{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:14px 16px;border-radius:13px;background:#0e1727;border:1px solid #30415a}
+#coachBody strong{font-size:15px;font-weight:680;color:var(--blue)}
+#coachBody small{font:12px var(--mono);color:var(--soft)}
+#coachBody article p,.coach-choice span{grid-column:1/-1;overflow-wrap:anywhere}
+.coach-choice span{font-weight:450;color:#c6d1e2;line-height:1.5}
+.coach-choice[aria-pressed=true]{border-color:#56ccbb;background:#112f35}
+#coachBody .coach-choice[aria-pressed=true] strong{color:var(--aqua)}
+.coach-choice[aria-pressed=true] strong::before{content:'✓ '}
+@media(max-width:900px){
+  #brief #coachDock button{min-height:36px}
+  #brief #coachFind{padding:0 10px;border:1px solid #316968;border-radius:9px}
+  body.guided #brief{position:sticky;top:0;z-index:3}
+  body.guided .side .cap{position:static}
+  body.guided .coach-lit{scroll-margin-block:180px 90px}
+  #coachBody{padding:12px}
+}
+@media(max-width:900px) and (max-height:550px){
+  body.guided #brief{position:static}
+  body.guided .coach-lit{scroll-margin-block:14px 90px}
+}
