@@ -140,3 +140,17 @@ body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{v
   .points{width:70px}
   .recap{padding:14px}
 }
+
+/* Role filters in the campaign picker */
+.levels .roles{display:flex;gap:5px;padding:4px;background:#0a121f;border:1px solid #27374f;border-radius:13px;margin-top:14px}
+.roles button{flex:auto;justify-content:center;text-align:center;min-height:40px;padding:6px 3px;color:#b9cce3;background:transparent;border:1px solid transparent}
+.roles button[aria-pressed=true]{background:#193f45;color:var(--aqua);border-color:#367176}
+.levels h3{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.levels h3 small{color:var(--blue);font:500 13px var(--mono)}
+.hardware .sources{margin:18px 0;line-height:1.5}
+.hardware .sources p{font-size:14px;margin:12px 0}
+.hardware .sources a{color:var(--aqua)}
+@media(max-width:480px){.roles button{font-size:13px}.levels .roles{gap:1px}.levels h3{font-size:16px}}
+details.num{display:block}
+details.num summary{color:var(--aqua);font-weight:600;cursor:pointer;padding-block:8px}
+details.num p{margin:8px 0}

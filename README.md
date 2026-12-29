@@ -10,7 +10,7 @@ nrack is a single-player GPU cluster simulator for desktop and phone. The hardwa
 
 ## Your first shift
 
-1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 12 levels.
+1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 19 levels.
 2. Use **Auto-wire** and start training. Read **Goal**, **Now** and **Next**. Run a baseline test before changing anything.
 3. Inspect hardware in 2D or 3D and follow the heat map. Use the controls or type `help` in the simulated terminal. Try `tail train.log` to check how long training waits for input.
 4. When the GPUs reach 100%, verify the fix. Repeat the step timer after the last change and compare it with a synthetic run. The recovery panel shows missing evidence and the points at stake.
@@ -18,12 +18,24 @@ nrack is a single-player GPU cluster simulator for desktop and phone. The hardwa
 
 Select the **nrack logo** to pause and return to the menu. **Sound** controls the fan ambience, cable clicks, optional typing and alerts.
 
+## From one rack to a GPU hall
+
+Open **Choose level** to jump straight to any assignment. The videos above show the original 12-level campaign.
+
+| Track | What you do |
+| --- | --- |
+| Core · 1–12 | Diagnose training stalls, repair networks, manage storage and schedule workloads. |
+| Facilities · 13–16 | Trace hot inlets, tune GPU power caps, isolate failing hardware and keep cooling online after an ice storm takes down a utility line. |
+| Solutions Architect · 17–19 | Build a 42U rack, plan an eight-rack pod and size a hybrid-cooled GB200 hall. Test loss of a feed, a spine or a cooling module before handover. |
+
+Replay an assignment for another fault or customer brief. **Hardware** links to technical references. Site limits, performance curves, prices and incident timelines are part of the simulation. Real facilities work requires qualified site teams.
+
 ## More ways to play
 
 - **Sandbox** lets you build a custom cluster, inject faults and test repairs without scoring. Try **Mystery** to uncover one, two or three faults depending on difficulty.
 - **Daily challenge** starts a new incident at midnight UTC. Beat your score or finish faster to break a tie.
-- **Career** tracks six ranks and twelve achievements. Improve your best scores to move from Junior Technician to Principal Infrastructure Engineer.
-- **Interview practice** offers 44 timed questions. The **Parts guide** explains the hardware.
+- **Career** tracks eight ranks and fourteen achievements. Improve your best scores to move from Junior Technician to Principal Solutions Architect.
+- **Interview practice** offers 51 timed questions. The **Parts guide** explains the hardware.
 
 ## Accounts and privacy
 
