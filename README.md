@@ -14,9 +14,17 @@ Switch at the top of the main menu. **Realistic** is the default with carbon-bla
 
 You can change your mind mid-run. Select the **nrack logo**, choose a look and resume. The setting stays in your browser on this site.
 
+## Inference, study and voice
+
+Open **Choose level → Inference** to start at **20 · Token Factory** or jump directly to any of nine serving challenges. Use **Profile** before the first change for 20 points. Pass both tests on one configuration for 40 points each, then **Sign off**. Every change clears earlier test results. Replay for a different customer.
+
+Open **Study guide** on the main menu or **Study this level** during a run. Each of the 28 lessons includes a worked example and a self-check. The Parts guide is available inside Study guide.
+
+Open **Sound & voice → Voice guide** to try **Milestones** for recorded Kokoro briefings and achievements. **Milestones + results** adds spoken updates from your browser. Choose a voice and try both preview buttons. The guide starts off. Browser voices vary and online voices can send the spoken text to the browser’s speech provider. Recorded milestones play from this site. There is no microphone input.
+
 ## Your first shift
 
-1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 19 levels.
+1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 28 levels.
 2. Use **Auto-wire** and start training. Read **Goal**, **Now** and **Next**. Run a baseline test before changing anything.
 3. Inspect hardware in 2D or 3D and follow the heat map. Use the controls or type `help` in the simulated terminal. Try `tail train.log` to check how long training waits for input.
 4. When the GPUs reach 100%, verify the fix. Repeat the step timer after the last change and compare it with a synthetic run. The recovery panel shows missing evidence and the points at stake.
@@ -33,6 +41,7 @@ Open **Choose level** to jump straight to any assignment. The videos above show 
 | Core · 1–12 | Diagnose training stalls, repair networks, manage storage and schedule workloads. |
 | Facilities · 13–16 | Trace hot inlets, tune GPU power caps, isolate failing hardware and keep cooling online after an ice storm takes down a utility line. |
 | Solutions Architect · 17–19 | Build a 42U rack, plan an eight-rack pod and size a hybrid-cooled GB200 hall. Test loss of a feed, a spine or a cooling module before handover. |
+| Inference · 20–28 | Serve chat, documents, code, captions and APIs. Balance latency, batching, model fit, KV cache, handoff bandwidth, cost, readiness and failover. |
 
 Replay an assignment for another fault or customer brief. **Hardware** links to technical references. Site limits, performance curves, prices and incident timelines are part of the simulation. Real facilities work requires qualified site teams.
 
@@ -41,7 +50,7 @@ Replay an assignment for another fault or customer brief. **Hardware** links to 
 - **Sandbox** lets you build a custom cluster, inject faults and test repairs without scoring. Try **Mystery** to uncover one, two or three faults depending on difficulty.
 - **Daily challenge** starts a new incident at midnight UTC. Beat your score or finish faster to break a tie.
 - **Career** tracks eight ranks and fourteen achievements. Improve your best scores to move from Junior Technician to Principal Solutions Architect.
-- **Interview practice** offers 51 timed questions. The **Parts guide** explains the hardware.
+- **Interview practice** offers 60 timed questions. The **Parts guide** explains the hardware.
 
 ## Accounts and privacy
 

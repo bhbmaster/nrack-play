@@ -154,3 +154,20 @@ body.loading>header,body.loading>main,body.loading>footer,body.loading>#mobile{v
 details.num{display:block}
 details.num summary{color:var(--aqua);font-weight:600;cursor:pointer;padding-block:8px}
 details.num p{margin:8px 0}
+.levels .roles{flex-wrap:wrap}
+.study .lesson-picker,.voice-panel label{display:grid;gap:6px;font-weight:650;font-size:14px}
+.study select,.voice-panel select{min-width:0;width:100%;font:inherit;color:var(--ink);background:var(--well,#0a121f);border:1px solid var(--line);border-radius:10px;padding:10px}
+.lesson{display:grid;gap:14px;line-height:1.55}
+.lesson h2,.lesson h3{margin:0}
+.lesson p{margin:0;color:var(--secondary,#c8d4e4)}
+.lesson .told p{margin-top:6px}
+.lesson summary{font-weight:650;cursor:pointer}
+.lesson details{padding:14px 16px;background:var(--well,#0a121f);border-radius:12px}
+.lesson details[open] summary{color:var(--aqua);margin-bottom:12px}
+.lesson details p+p{margin-top:12px}
+.lesson .row,.voice-panel .row{flex-wrap:wrap}
+.lesson-link{color:var(--soft);justify-content:center;min-height:40px}
+.trace-readout{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;color:var(--soft)}
+.trace-readout b{color:var(--ink)}
+@container (max-width:530px){.trace-readout{font-size:12px;gap:5px}}
+@media(max-width:480px){.lesson .row button{font-size:13px;padding-inline:7px}.levels .roles button{flex-basis:29%}}
