@@ -1,0 +1,79 @@
+/* Apply the same color transformation to both renderers, heat legend,
+   cable swatches and plot marks. Controls retain the current theme. */
+:root[data-vision] :is(#svg,canvas,#legend i,.rack-scale i,.keys i,.dot,.io,.strip svg,svg[role=img]:not(#svg)){
+  filter:var(--nr-vision)
+}
+:root[data-vision=amber]{
+  --success:#83dcff;--danger:#ffab50;--alert-text:#ffc588;--hot:#ffb464;--sun:#ffeb96;
+  --alert-edge:#bd7939;--alert-bg:#341f13
+}
+:root[data-vision=rose]{
+  --success:#75f6ac;--danger:#ff81b8;--alert-text:#ffbddb;--hot:#ff99c6;--sun:#fbe1ff;
+  --alert-edge:#c76995;--alert-bg:#34152c
+}
+:root[data-vision=mono]{
+  --soft:#c9c9c9;--success:#eee;--danger:#fff;--alert-text:#fff;--hot:#fff;--sun:#eee;
+  --alert-edge:#fff;--alert-bg:#181818;--aqua:#fff;--accent-text:#fff;--line:#757575;
+  --blue:#eee;--ink:#fff;--inverse:#111;--accent-bg:#333;--accent-border:#ddd
+}
+:root[data-vision] .reads .ok span{color:var(--success)}
+:root[data-vision] .reads .ok span:before{content:"✓ "}
+:root[data-vision] .reads .odd span:before{content:"▲ "}
+:root[data-vision] .reads .bad span:before{content:"✕ "}
+:root[data-vision] .rack-labels .fault-tag{border-width:2px;border-style:dashed}
+:root[data-vision] .rack-labels .fault-tag:before{content:"! "}
+:root[data-vision] #svg .cable:not(.fault-path)[data-off=""][data-net=mgmt]{stroke-dasharray:9 8;stroke-linecap:butt}
+:root[data-vision] #svg .cable:not(.fault-path)[data-off=""][data-net=compute]{stroke-dasharray:23 8;stroke-linecap:butt}
+:root[data-vision] #svg .cable:not(.fault-path)[data-off=""][data-net=ib]{stroke-dasharray:23 7 5 7;stroke-linecap:butt}
+:root[data-vision] #svg .cable.fault-path{stroke-dasharray:3 9;stroke-linecap:round}
+:root[data-vision] #svg .port :is([stroke="#398cff"],[stroke="#72aaff"],[stroke="#64a6ff"]){stroke-dasharray:9 5;stroke-width:4}
+:root[data-vision=amber] #svg :is(.port .jack,.cable:not(.fault-path))[stroke="#398cff"]{stroke:#82a7ff}
+:root[data-vision=amber] #svg .port [fill="#398cff"]{fill:#82a7ff}
+:root[data-vision=amber] #legend [style*="#398cff"]{--c:#82a7ff!important}
+:root[data-vision] #svg .port :is([stroke="#ffd12e"],[stroke="#ffcf61"],[stroke="#ffda57"]){rx:0}
+:root[data-vision] #svg .port :is([stroke="#ff792e"],[stroke="#c4a7ff"],[stroke="#ff823d"]){rx:11}
+:root[data-vision] #svg .port.match .jack{stroke-dasharray:7 3;stroke-width:5}
+:root[data-vision] #svg .port.dim{opacity:.22}
+:root[data-vision] .stage:not(.d3)~.boardfoot #legend i{width:22px;height:4px;border-radius:0}
+:root[data-vision] .stage:not(.d3)~.boardfoot #legend :is([style*="#398cff"],[style*="#72aaff"],[style*="#64a6ff"]){background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
+:root[data-vision] .stage:not(.d3)~.boardfoot #legend :is([style*="#ffd12e"],[style*="#ffcf61"],[style*="#ffda57"]){background:repeating-linear-gradient(90deg,var(--c) 0 9px,transparent 9px 13px)}
+:root[data-vision] .stage:not(.d3)~.boardfoot #legend :is([style*="#ff792e"],[style*="#c4a7ff"],[style*="#ff823d"]){background:linear-gradient(90deg,var(--c) 0 11px,transparent 11px 15px,var(--c) 15px 18px,transparent 18px)}
+#guideControls{display:flex;gap:12px}
+#guideControls label{flex:1}
+#guideControls select{padding-inline:8px;width:100%}
+#nrPreferences{max-width:530px}
+#nrPreferences .dh .icon{font-size:24px}
+#nrPreferences .db{gap:12px}
+#nrPreferences p{font-size:13px;color:var(--soft);line-height:1.5}
+#nrPreferences .pref-select{display:grid;gap:6px;font-weight:600}
+#nrVision{width:100%;background:var(--well,#0c1524);color:var(--ink);border:1px solid var(--stroke,#45596f);border-radius:9px;padding:11px 9px;min-height:44px}
+#nrPreferences .pref-sample{display:flex;flex-wrap:wrap;gap:8px}
+#nrPreferences .pref-sample span{flex:auto;display:grid;place-items:center;padding:8px;border-radius:7px;background:var(--well,#0c1524);font:600 13px var(--mono);color:var(--sun)}
+#nrPreferences .pref-sample span:first-child{color:var(--success,var(--aqua))}
+#nrPreferences .pref-sample span:last-child{color:var(--hot)}
+#nrSoundLink{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#nrSoundLink span{color:var(--soft);font-size:13px}
+#nrPreferences .mix-toggle{padding:6px 0 12px}
+#nrPreferences h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.055em;color:var(--soft);margin-block:12px 6px}
+#nrPreferences .pref-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+#nrPreferences .pref-keys div{display:flex;align-items:center;gap:7px;font-size:13px}
+#nrPreferences kbd{width:26px;height:26px;flex:none;display:grid;place-items:center;border:1px solid var(--stroke,#45596f);border-radius:5px;background:var(--fill);font:600 13px var(--mono)}
+#nrShortcutList p{margin-top:12px}
+#nrPreferences .pref-secrets{background:var(--well,#0c1524);display:flex;align-items:center;gap:12px;padding:12px;font-size:14px;border-radius:12px}
+#nrPreferences .pref-secrets button{height:52px;width:52px;padding:5px;flex:none;color:var(--aqua)}
+#nrPreferences .go{text-align:center}
+.nr-secret-toast{position:fixed;z-index:6;max-width:90vw;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;box-shadow:0 6px 18px #0006;background:var(--accent-bg,#1b4045);border:1px solid var(--accent-border,#367176);border-radius:10px;padding:12px 18px;color:var(--aqua);font-size:14px;font-weight:650}
+@media(prefers-reduced-motion:no-preference){
+  #nrPreferences .pref-secrets button:hover svg:has(>circle){animation:nr-diag-spin 6s infinite linear}
+  @keyframes nr-diag-spin{to{transform:rotate(360deg)}}
+}
+@media(max-width:420px){
+  #nrPreferences .db{gap:10px}
+  #nrVision{font-size:14px}
+  #nrPreferences .pref-keys{grid-template-columns:1fr 1fr}
+  #nrPreferences .pref-keys div{font-size:12px}
+}
+@media(max-width:350px){
+  #guideControls{flex-wrap:wrap}
+  #guideControls label{flex:1 1 100%}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "nrack · GPU cluster simulator",
+  "short_name": "nrack",
+  "description": "Build, diagnose and operate an AI data center. Save the free game for offline practice.",
+  "lang": "en",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#090a0b",
+  "background_color": "#090a0b",
+  "icons": [
+    { "src": "assets/nrack-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/nrack-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/nrack-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

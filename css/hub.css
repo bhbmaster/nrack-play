@@ -1,0 +1,119 @@
+/* Keep the main paths visible while leaving the simulator controls alone. */
+.hub-dock,.hub-tools{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#welcome .hub-dock button{
+  background:linear-gradient(140deg,var(--card,#192c46),var(--well,#101c2d));border:1px solid var(--stroke,#31455c);
+  padding:18px 15px;border-radius:14px;gap:13px;font-size:16px;font-weight:680
+}
+.hub-dock small{display:block;color:var(--soft);font-size:12px;font-weight:450;margin-top:4px}
+.hub-dock .ico{width:24px;height:24px;color:var(--blue)}
+.hub-dock [data-hub=factory] .ico{color:var(--sun)}
+.hub-dock [data-hub=missions] .ico{color:var(--success,#73e7b5)}
+#welcome .hub-dock button:hover{border-color:var(--aqua);background:var(--fill)}
+.hub-tools{display:flex;gap:5px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:6px}
+#welcome .hub-tools button{border:none;color:var(--secondary,#c8d6e7);font-size:13px;padding-inline:9px}
+#monitor .ico{color:var(--success,#70e3b2)}
+#missions{width:min(1100px,calc(100vw - 32px));max-height:94dvh;background:var(--beam,#101a2b);border-radius:20px;overflow-y:auto}
+.ms-picker{margin-top:12px;background:var(--fill);color:var(--aqua)}
+.ms-head,.ms-title,.ms-hero,.ms-line,.ms-track .eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ms-head{position:sticky;top:0;z-index:1;background:var(--panel);padding:10px 22px;border-bottom:1px solid var(--line)}
+.ms-head span{font:600 13px var(--mono);color:var(--soft);text-align:center}
+.ms-head>b{font:700 24px Space,Inter,sans-serif;letter-spacing:-.05em}
+.ms-head button,.ms-title button{white-space:nowrap;flex-shrink:0}
+.ms-body{display:grid;gap:18px;padding:clamp(16px,3vw,34px);overflow-wrap:anywhere}
+.ms-body h2{font-size:clamp(24px,2.4vw,34px)}
+.ms-body a{color:var(--blue)}
+.ms-body .eyebrow{letter-spacing:.065em}
+.ms-hero{align-items:end}
+.ms-hero h2{margin:7px 0}
+.ms-hero p{max-width:54ch}
+.ms-hero .go{max-width:40%;font-size:15px;min-height:46px}
+.ms-line{flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.ms-line button{flex:1 1 auto;justify-content:center;text-align:center}
+.ms-line b{font-family:var(--mono);color:var(--sun);margin-left:6px}
+.ms-grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ms-track{display:flex;flex-direction:column;gap:10px;background:linear-gradient(125deg,var(--card,#1a304c),var(--panel));padding:18px;border-radius:15px}
+.ms-track .eyebrow{width:100%}
+.ms-track strong,.ms-jobs strong{display:block;font:700 19px Space,Inter,sans-serif;letter-spacing:-.02em}
+.ms-track>span,.ms-jobs span,.ms-body small{font-weight:450;color:var(--soft);font-size:14px}
+.ms-track:hover,.ms-jobs button:hover{border-color:var(--aqua);background:var(--raised,#1a314d)}
+.ms-dots{width:100%;display:flex;gap:6px}
+.ms-track .ms-dots{margin-top:auto;padding-top:7px}
+.ms-dots i{height:5px;background:var(--stroke,#3e5170);border-radius:3px;flex:1}
+.ms-dots .done{background:var(--success,#73e7b5)}
+.ms-jobs{display:grid;gap:8px}
+.ms-jobs button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;background:var(--panel);padding:16px}
+.ms-jobs b{font:600 20px var(--mono);color:var(--soft)}
+.ms-jobs strong{color:var(--ink);margin-bottom:6px}
+.ms-jobs em{font-style:normal;color:var(--aqua);font-weight:650}
+.ms-layout{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}
+.ms-layout>div:first-child,.ms-box,.ms-diagnostic,.ms-trace{display:grid;gap:14px}
+.ms-box,.ms-trace,.ms-diagnostic{padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.ms-brief{background:linear-gradient(118deg,var(--fill),var(--panel))}
+.ms-brief p{font-size:16px}
+.ms-diagnostic{background:var(--well,#0a1422)}
+.ms-diagnostic button{font:600 14px var(--mono);color:var(--aqua)}
+.ms-diagnostic .ms-call{border-color:var(--accent-line,#76debb);background:var(--accent-bg,#173946)}
+.ms-diagnostic pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.ms-gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ms-gauge{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.ms-gauge b{font-size:16px;margin-top:auto}
+.ms-gauge>div{height:6px;background:var(--line);position:relative;border-radius:4px}
+.ms-gauge>div:after{content:'';position:absolute;height:12px;left:var(--ms-mark);top:-3px;width:2px;background:var(--ink)}
+.ms-gauge i{display:block;background:var(--reading);height:100%;width:var(--ms-bar);border-radius:4px}
+.ms-gauge.met{--reading:var(--success,#66eed4)}
+.ms-gauge.miss{--reading:var(--hot)}
+.ms-gauge small{color:var(--reading);font:600 12px var(--mono)}
+.ms-body fieldset{border:0;padding:0;margin:0}
+.ms-body legend{font-weight:660;margin-bottom:8px}
+.ms-body fieldset div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ms-body fieldset button{text-align:center;padding:9px 5px;font-size:13px}
+.ms-body button[aria-pressed=true]{color:var(--aqua);background:var(--accent-bg,#173946);border-color:var(--accent-line,#76debb)}
+.ms-body summary{cursor:pointer;color:var(--soft)}
+.ms-controls>.go{text-align:center}
+.ms-controls p,.ms-controls details{font-size:14px}
+.ms-feedback{border-inline-start:3px solid var(--sun);background:var(--well,#0c1625);font-size:14px;padding:12px;border-radius:5px}
+.ms-ready{border-color:var(--success,#73e7b5)}
+.ms-body select,.ms-body input{display:block;width:100%;padding:12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:7px}
+@media(min-width:701px){
+  #welcome .hero .menu-art{max-height:clamp(210px,35dvh,395px)}
+  #welcome .hero h2{font-size:clamp(48px,min(6.1vw,8vh),84px)}
+  #welcome .hero p{max-width:47ch;font-size:16px}
+  #welcome .lobby{gap:clamp(12px,1.7vh,22px)}
+  #welcome .hero{row-gap:16px}
+  #welcome .modes button{padding-block:12px}
+}
+@media(min-width:901px) and (max-width:1260px){#monitor span{display:none}.top{gap:9px}.top .end button{padding-inline:6px}}
+@media(max-width:980px){
+  .hub-dock,.ms-grid{grid-template-columns:repeat(2,1fr)}
+  .hub-tools{display:grid;grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+  .ms-layout{grid-template-columns:1fr}
+  .ms-head{padding:8px 10px;gap:6px}
+  .ms-head span{font-size:12px}
+  .ms-hero,.ms-title{flex-direction:column;align-items:start}
+  .ms-hero .go{max-width:none}
+  .ms-box,.ms-trace,.ms-diagnostic{padding:13px;gap:10px}
+  .ms-gauge b{font-size:14px}
+  .ms-body{gap:14px}
+  #missions{width:calc(100vw - 12px);max-height:97dvh}
+  #handoff .result-tools{flex-wrap:wrap}
+  #handoff .result-tools button{font-size:12px;gap:4px;padding-inline:6px}
+}
+@media(max-width:700px){
+  #welcome .hub-dock button{padding:12px;gap:7px;font-size:14px;flex-direction:column;align-items:start;justify-content:flex-start}
+  .hub-dock small{font-size:12px}
+  .hub-dock .ico{width:20px;height:20px}
+  .hub-tools{grid-template-columns:repeat(2,1fr)}
+  #welcome .hub-tools button{font-size:12px;padding-inline:4px;gap:6px}
+}
+@media(max-width:550px){
+  .ms-grid{grid-template-columns:1fr}
+  .ms-jobs button{gap:9px;padding:12px 9px}
+  .ms-jobs strong{font-size:16px}
+  .ms-jobs span,.ms-jobs em{font-size:13px}
+  .ms-track{gap:7px;padding:14px}
+  .ms-head button{font-size:12px;padding:7px 9px}
+  .ms-gauges{gap:6px}
+  .ms-gauge span,.ms-gauge small{font-size:11px}
+}

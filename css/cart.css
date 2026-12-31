@@ -1,0 +1,97 @@
+/* Hardware bench. Keep the ledgers side by side on a narrow screen. */
+#nrBench{width:min(970px,calc(100vw - 24px));max-height:92dvh;font-variant-numeric:tabular-nums;overflow-x:hidden}
+#nrBench .dh{padding:8px 20px}
+#nrBench .dh button{border:0;font-size:24px;line-height:1}
+#nrBench .bench-content{display:grid;gap:14px;padding:16px 20px 20px}
+#nrBench nav,.bench-pills,.bench-top,.bench-row,.bench-count{display:flex;align-items:center;gap:8px}
+#nrBench nav{padding:4px;background:var(--bg);border-radius:12px}
+#nrBench nav button{flex:1;border-color:transparent;text-align:center}
+#nrBench button[aria-pressed=true]{color:var(--aqua);background:var(--accent-bg,#143135);border-color:var(--accent-border,#2d5c61)}
+#nrBench section{display:grid;gap:12px}
+#nrBench p{line-height:1.45;font-size:14px}
+#nrBench a{color:var(--blue);text-underline-offset:3px}
+.bench-row{justify-content:space-between;flex-wrap:wrap}
+.bench-pills{gap:4px}
+#nrBench label{color:var(--soft);font-size:13px;display:flex;align-items:center;gap:6px}
+#nrBench select{font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--well,#0a111e);color:var(--ink);min-height:42px;padding:5px 10px}
+#nrBench .bench-task{color:var(--ink);background:var(--fill);border-left:3px solid var(--aqua);padding:9px 13px;border-radius:4px 10px 10px 4px}
+.bench-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.bench-mini{display:none}
+.bench-parts{display:grid}
+.bench-part{display:flex;justify-content:space-between;align-items:center;padding:7px 0;gap:8px}
+.bench-part+.bench-part,.bench-table>div+div{border-top:1px solid var(--line)}
+.bench-part small,.bench-save,.bench-notes,#nrBench .bench-part p,#nrBench .bench-foot{font-size:13px;color:var(--soft)}
+.bench-part small{white-space:nowrap;margin-left:5px}
+#nrBench .bench-name{padding:0;border:0;border-radius:0;min-height:24px;font-weight:700;color:var(--blue);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.bench-count button{width:40px;min-height:40px;padding:0;text-align:center;font-size:19px}
+.bench-count b{width:15px;text-align:center}
+.bench-right,.bench-two article{border:1px solid var(--line);border-radius:12px;background:var(--well,#0a111e);padding:15px}
+.bench-invoice{display:grid;grid-template-columns:31% 1fr;gap:16px}
+.bench-invoice h2{margin-top:4px;font-size:28px}
+.bench-rack{display:flex;flex-direction:column-reverse;align-self:stretch;background:repeating-linear-gradient(to top,var(--line) 0 1px,var(--bg) 1px calc(100% / 42));border:5px solid var(--line);border-radius:6px;overflow:hidden}
+.bench-rack span{display:flex;align-items:center;justify-content:space-evenly;color:var(--ink);background:repeating-linear-gradient(120deg,var(--raised,#243449) 0 2px,var(--fill) 2px 5px);font:11px var(--mono);border:1px solid var(--bg);overflow:hidden}
+.bench-rack span::before{content:"";height:4px;width:4px;border-radius:50%;background:var(--led,#89ffb5)}
+.bench-rack span:is([data-part=flash],[data-part=fabric]){background:var(--accent-bg,#143135);font-size:9px;color:var(--accent-text,#b5fff1)}
+.bench-rack span[data-part=fabric]{color:var(--sun)}
+.bench-check{display:grid;grid-template-columns:auto 1fr;gap:4px;margin-top:12px;line-height:1.3;font-size:13px;color:var(--soft)}
+.bench-check b{color:var(--ink);text-align:right}
+.bench-check i{grid-column:1/-1;background:var(--fill);height:5px;border-radius:3px;overflow:hidden}
+.bench-check s{display:block;height:100%;background:var(--blue)}
+#nrBench .ok{color:var(--success,var(--aqua))}
+#nrBench .bad{color:var(--hot)}
+.bench-check .bad+i s{background:var(--hot)}
+.bench-check .ok+i s{background:var(--success,var(--aqua))}
+.bench-verdict{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.bench-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bench-two article{display:grid;gap:10px;align-content:start;overflow-wrap:anywhere}
+@supports (grid-template-rows:subgrid){
+  .bench-two article{grid-row:span 12;grid-template-rows:subgrid}
+}
+#nrBench .bench-two label{display:grid}
+#nrBench .bench-spec{font-size:13px;font-family:var(--mono);color:var(--aqua)}
+.bench-two .bench-check{margin:0}
+.bench-two button{text-align:center}
+.bench-table>div{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:10px 6px}
+.bench-table>div>*+*{text-align:right}
+.bench-table>div:nth-last-child(2){background:var(--fill);color:var(--aqua);font-weight:700;border-radius:5px}
+.bench-notes summary{cursor:pointer}
+.bench-notes p{margin-top:8px}
+@media(max-width:800px){
+  .bench-layout{grid-template-columns:1fr}
+  .bench-mini{display:flex;position:sticky;top:58px;align-items:center;justify-content:space-between;gap:4px;padding:4px 5px 4px 9px;border-radius:8px;background:var(--well,#0a111e);border:1px solid var(--line);font-size:13px;font-weight:650}
+  .bench-invoice{grid-template-columns:110px 1fr}
+  .bench-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bench-invoice{flex:1 1 300px}
+  .bench-verdict{flex:1 1 180px}
+  #nrBench .bench-content{padding:12px}
+  #nrBench .bench-prices label{display:grid}
+}
+@media(max-width:560px){
+  #nrBench .dh{padding:4px 10px}
+  #nrBench .dh h2{font-size:20px}
+  #nrBench .bench-content{padding:10px;gap:12px}
+  #nrBench button:not(.bench-name,.dh button,.bench-count button){padding:6px 8px;font-size:13px}
+  #nrBench nav{gap:3px}
+  #nrBench nav button{min-height:50px}
+  #nrBench select{padding:5px 3px;font-size:13px}
+  .bench-part small{display:block;margin:0}
+  .bench-top{display:grid}
+  .bench-count{gap:4px}
+  .bench-count button{width:36px}
+  .bench-mini{top:50px;font-size:12px}
+  .bench-right,.bench-two article{padding:10px}
+  .bench-invoice{grid-template-columns:90px 1fr;gap:10px}
+  #nrBench .bench-two p,#nrBench .bench-part p,.bench-table>div,.bench-two .bench-check{font-size:12px}
+  .bench-two{gap:6px}
+  .bench-two article{padding:8px}
+  .bench-table>div{padding-inline:0;overflow-wrap:anywhere}
+  .bench-table>div>*+*{justify-self:end}
+  .bench-invoice h2{font-size:22px}
+}
+@media(max-width:380px){
+  .bench-invoice{grid-template-columns:1fr}
+  .bench-rack{display:none}
+  #nrBench .bench-two label select{width:100%}
+  .bench-two .bench-check{grid-template-columns:1fr}
+  .bench-two .bench-check b{text-align:left}
+}

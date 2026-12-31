@@ -1,0 +1,23 @@
+#transferDialog{width:min(760px,calc(100vw - 24px));max-height:92dvh}
+#transferDialog .dh .icon{font-size:25px}
+#transferDialog .db{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start}
+#transferDialog section{display:grid;gap:12px;border:1px solid var(--line);background:var(--well,var(--bg));border-radius:14px;padding:16px}
+#transferDialog section p{font-size:14px}
+#transferDialog small{color:var(--soft);line-height:1.45}
+#transferDialog :is(button:not(.icon),select){min-height:44px;text-align:center}
+#transferDialog select{display:block;margin-top:6px;width:100%;padding:8px;border-radius:8px;background:var(--panel);border:1px solid var(--stroke,var(--line));font-size:16px}
+#transferDialog label{font-size:14px;color:var(--soft)}
+#transferDialog select{color:var(--ink)}
+#transferDialog .sync-slot{background:var(--fill);border-radius:10px;padding:12px;display:grid;gap:4px}
+#transferDialog .sync-slot strong{font:600 18px Space,Inter,sans-serif}
+#transferDialog .sync-danger{color:var(--hot)}
+#transferDialog [role=status]{grid-column:1/-1;color:var(--aqua);font-size:14px;scroll-margin-top:80px}
+#transferDialog [role=status]:empty,#transferDialog ol:empty{display:none}
+#transferDialog [role=status].failed{color:var(--hot)}
+#transferDialog ol{margin:0;padding:0;list-style:none;font:14px var(--mono)}
+#transferDialog li{padding:8px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+#transferDialog li:first-child{color:var(--sun)}
+#transferDialog li span{width:2ch;text-align:right;color:var(--soft)}
+#transferDialog li b{margin-left:auto}
+#transferDialog li.mine{color:var(--aqua)}
+#transferDialog .sync-all{grid-column:1/-1}
