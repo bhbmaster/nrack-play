@@ -30,6 +30,15 @@ html:has(#factory[open]){overflow:hidden}
 #factory .fy-objectives{gap:4px;color:var(--soft)}
 #factory .fy-objectives b{color:var(--sun)}
 #factory .fy-objectives p{margin-bottom:6px}
+#factory :is(.fy-fork,.fy-year){padding:10px 12px;background:var(--fy-back);border-radius:10px}
+#factory .fy-year{margin:5px 0}
+#factory .fy-year b{color:var(--ink)}
+#factory .fy-year>div{display:flex;gap:4px;margin:7px 0}
+#factory .fy-year i{flex:1;height:6px;border-radius:8px;background:var(--line)}
+#factory .fy-year .fy-hit{background:var(--fy-good)}
+#factory .fy-year .fy-miss{background:var(--hot)}
+#factory .fy-year p{margin:0}
+#factory .fy-fork[open] summary{margin-bottom:8px}
 #factory .fy-title span{font-size:13px;color:var(--fy-good)}
 #factory .fy-title b{font:650 18px Space,Inter,sans-serif}
 #factory .fy-hall{

@@ -21,3 +21,9 @@
 #transferDialog li b{margin-left:auto}
 #transferDialog li.mine{color:var(--aqua)}
 #transferDialog .sync-all{grid-column:1/-1}
+
+#autoRow:not([hidden]){display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:7px 10px 7px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#cloudState{flex:1 1 140px;color:var(--soft);font-size:14px;line-height:1.45}
+#autoRow button{min-height:38px;font-size:14px;padding:6px 12px;border-radius:9px}
+#syncNow{color:var(--aqua)}
+@media(max-width:560px){#autoRow button{min-height:44px}#autoRow:has(:is(#recoverBranch,#importGuest):not([hidden])) #cloudState{flex-basis:100%}}

@@ -1,6 +1,6 @@
 # <img src="assets/mark.svg" width="34" alt=""> nrack
 
-**[Play nrack](https://nrack-play.web.app/)** · [Guest mirror](https://bhbmaster.github.io/nrack-play/) · [Visitor stats](https://nrack-play.web.app/?stats) · [License](LICENSE.txt)
+**[Play nrack](https://nrack-play.web.app/)** · Version 2.1.0 · [Guest mirror](https://bhbmaster.github.io/nrack-play/) · [Visitor stats](https://nrack-play.web.app/?stats) · [License](LICENSE.txt)
 
 A training job uses eight GPUs, but they're busy only 60% of the time. Are the drives too slow? Is the network congested? Can the CPUs decode the photos quickly enough? Wire the cluster, run tests and prove what fixed the slowdown.
 
@@ -8,11 +8,15 @@ nrack is a single-player GPU cluster simulator for desktop and phone. The hardwa
 
 [Watch the 78-second walkthrough](https://youtu.be/coUMW-PIQkM) · [Try the 27-second challenge](https://www.youtube.com/shorts/_TiHX_KlhRI)
 
+[Your first shift](#your-first-shift) · [Terminal examples](#try-the-simulated-terminal) · [Specialist missions](#specialist-missions) · [Account and privacy](#accounts-and-privacy)
+
+**Switching devices?** [Sign in before starting](#continue-on-another-device) to sync your progress across 88 levels, Zero to AI Factory, Academy and the practice tools. Guests can play immediately with a separate local save.
+
 ## Zero to AI Factory
 
 Choose **Zero to AI Factory** on the home screen. Spend a simulated $10M on a site, power, cooling, storage, networking and servers. Place racks, connect the four paths, test the plant and launch. Training needs 48 GPUs first. Chat arrives in month two. Keep an eye on reserve capacity, downtime, customer trust and the cash ledger.
 
-Run at least twelve months, earn $500,000 in operating cash, reach 80 trust and finish a profitable month serving both contracts without credits. Continue after the first year to expand or try a new strategy. Your decisions and their consequences are saved in this browser.
+Run at least twelve months, earn $500,000 in operating cash, reach 80 trust and finish a profitable month serving both contracts without credits. Continue after the first year to expand or try a new strategy. After each month, compare the outcome with the other choice. Try for twelve months in a row without service credits.
 
 ## Specialist missions
 
@@ -35,13 +39,13 @@ Try **Specialist missions** on the home screen or use **Choose level**. You can 
 
 Run the diagnostic before changing settings. Pass both normal and stress tests with one configuration, then sign off. Each change clears both results. Earn 70 for passing, 15 for taking the baseline, 10 for avoiding hints and 5 for fewer than two misses. The debrief includes the reasoning and a technical reference. All timings, service limits and prices are teaching examples.
 
-Try a three-mission weekly sprint or six-mission monthly circuit. Start from the rotation to count toward it. **Create a challenge** lets you send a link with your chosen starting conditions and constraints. Custom games are unscored practice.
+Try a three-mission weekly sprint or six-mission monthly circuit. Start from the rotation to count toward it. Resume an unfinished mission from the specialist menu. Weekly sprints reset on Monday at 00:00 UTC and monthly circuits on the first of the month. **Create a challenge** lets you send a link with your chosen starting conditions and constraints. Custom games are unscored practice.
 
 ## Practice tools
 
-- **Academy** recommends drills from 120 cards and tracks 21 skill areas. Try a 10-question exam drawn from 88 tasks. Eight correct answers earn an independent nrack practice certificate. Mock interviews include follow-ups and self-assessment. The game never records your microphone.
+- **Academy** recommends drills from 120 cards across 21 skill areas. Practice five different cards each UTC day. A missed card comes back in ten minutes. Check **Skills** for a weak spot, play the related mission, then try a 10-question exam drawn from 88 tasks. Eight correct answers earn an independent nrack practice certificate. Mock interviews include follow-ups and self-assessment. The game never records your microphone.
 - **3D service bay** has three rooms and six repair tickets. Walk with the arrow keys or the on-screen pad. Look at heat, cables, cooling and power. The technician handles physical work. These fictional exercises are for learning only.
-- **Terminal lab** offers four tickets and a searchable reference. All commands and files are simulated.
+- **Terminal lab** offers Linux, NVIDIA, Kubernetes and Slurm tickets. Use **Commands** for examples you can edit. Each ticket tracks the evidence you still need.
 - **Hardware bench** compares two rack designs and exports your equipment list as CSV.
 - During a cluster level, open **Monitor** from the header or phone menu. On the report, open **Postmortem** to collect evidence and export your review before leaving. The checklist reviews completeness. Drafts live only in the current session.
 - **Preferences** includes color filters, shortcuts and two secrets. Press **?** to see the keys. Adjust speech speed and detail under **Sound & voice**.
@@ -66,13 +70,29 @@ Open **Sound & voice → Voice guide** to try **Milestones** for recorded Kokoro
 
 ## Your first shift
 
-1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of 28 levels.
+1. Choose **Guided tour** to work through the first incident. For independent play, select **Start campaign** or choose any of the 28 cluster levels.
 2. Use **Auto-wire** and start training. Read **Goal**, **Now** and **Next**. Run a baseline test before changing anything.
 3. Inspect hardware in 2D or 3D and follow the heat map. Use the controls or type `help` in the simulated terminal. Try `tail train.log` to check how long training waits for input.
 4. When the GPUs reach 100%, verify the fix. Repeat the step timer after the last change and compare it with a synthetic run. The recovery panel shows missing evidence and the points at stake.
 5. Open the report or replay. Step through each decision and compare GPU use, network traffic, storage latency, power and estimated idle cost. You can save a result card or share the score.
 
 Select the **nrack logo** to pause and return to the menu. **Sound** controls the fan ambience, cable clicks, optional typing and alerts.
+
+### Try the simulated terminal
+
+In level 1, start training, then enter `ssh gpu-07` and `tail train.log`. How much time is spent waiting for input? Compare the readings below, change one setting and check again. The storage examples show local scratch activity. Use the level’s own tests to investigate a remote file server. Use the recovery checklist for the tests that earn verification points.
+
+| In-game command | What to look for |
+| --- | --- |
+| `lscpu` | How many logical CPUs are available to feed the GPUs? |
+| `nvidia-smi -L` | Which GPUs does this node have? |
+| `nvidia-smi --query-gpu=index,name,utilization.gpu,power.draw --format=csv` | Do the GPUs show similar load and power draw? |
+| `nvidia-smi dmon -s pu -c 3` | Does the pattern persist across three samples? |
+| `lsblk -o NAME,SIZE,MOUNTPOINT` | Which block device backs the volume? |
+| `iostat -xz 1 3` | Compare request rate, queueing and latency. A busy SSD can still have spare capacity. |
+| `fio --readonly --name=probe --rw=randread --bs=4k --direct=1 --ioengine=libaio --iodepth=16` | How do IOPS and bandwidth change when you switch just the block size from `4k` to `1M`? |
+
+Type `diagnostics` to pick an editable example. These extra readings are free practice. In level 1, bare `nvidia-smi` and `fio` still run the timed incident tests. Type `help` for the current phase. Tab completes a command. Up and Down recall earlier commands in this session. The game accepts a limited set of commands and flags. Everything runs in the simulation. The prompt has no operating-system shell, real SSH connection or disk access. The sample `fio` job is for the game only.
 
 ## From one rack to a GPU hall
 
@@ -98,17 +118,39 @@ Replay an assignment for another fault or customer brief. **Hardware** links to 
 
 [Firebase Hosting](https://nrack-play.web.app/) supports Google or username and password sign-in. Save your username and password in a password manager.
 
-**Set up recovery before you forget your password.** Sign in with your username, open **Account → Set up recovery**, verify your password and select **Link Google for recovery**. Choose a Google account you control that has no other nrack profile. This gives it access to the same scores and lets it reset your password.
+**Set up recovery before you forget your password.** Sign in with your username, open **Account → Set up recovery**, verify your password and select **Link Google for recovery**. Choose a Google account you control that has no other nrack profile. This gives it access to the same saved progress and lets it reset your password.
 
 If you forget your password, select **Sign in → Forgot password? → Sign in with linked Google**, then **Reset with Google**. Enter a new password twice and verify the linked Google account. If you still know your password, use **Account → Change password**. An unlinked Google login opens a separate profile. A username with no prior link has no reset method.
 
-Campaign scores, play counts, encountered faults, achievements and interview progress sync when signed in. Runs and daily records save in this browser by default. Guest saves are separate. The [GitHub Pages mirror](https://bhbmaster.github.io/nrack-play/) supports local guest play. Its saves stay on that site. Clearing site data can erase local progress.
+### Continue on another device
 
-Use **Sync & rankings** on Firebase for one private, manually managed cloud slot. Choose an unfinished cluster run, your factory history or your best specialist scores. Uploading another selection replaces the slot. Restore on another device with the same account. Specialist scores merge by maximum. Terminal logs, replay history, daily results and Academy review records stay local. Backups cover synced player profiles and limited account metadata. They exclude the transfer slot and public listings.
+1. Sign in on [the main site](https://nrack-play.web.app/) **before** starting. If you played under this account in an earlier version, first open the updated game in that same browser on the same site.
+2. Return to the menu and check the sync status before switching devices. Use **Sync now** to refresh. If you lose connectivity while signed in, keep the local save and reconnect. The game retries automatically.
+3. Sign in to the same account on the other device, let sync finish and reopen the activity. Timed cluster runs resume paused. A daily incident expires at midnight UTC.
+
+| Progress | What follows your account |
+| --- | --- |
+| Cluster levels 1–28 | Best scores, play counts, faults, achievements, interview practice and a checkpoint for each unfinished level |
+| Specialist missions 29–88 | Best scores, play counts, unfinished attempts and weekly and monthly challenges |
+| Zero to AI Factory | The design and decisions that rebuild your plant, contracts, finances and operating history |
+| Academy | Card grades and review dates, recent activity, daily goals, unfinished exam and best result |
+| Other activities | Daily challenge scores and today's unfinished challenge, repair and terminal tickets, hardware bench designs and secret badges |
+
+Higher scores survive replays. When two devices change the same factory or unfinished run, the newer save takes priority. Finish syncing on one device before continuing on another. If two factory histories diverge, check the menu for **Other factory save** on the device that detected the conflict. That alternate copy stays on that device.
+
+**Guest saves stay separate.** The [GitHub Pages mirror](https://bhbmaster.github.io/nrack-play/) and offline launches support guest play. Each site and browser has its own storage. Signing in leaves guest progress where it was. On the same Firebase site and browser, choose **Import guest save** on the signed-in main menu to copy your own guest progress. Higher scores win and existing account runs, factory and bench take priority. The original guest game stays here. Clearing site data can erase guest or unsynced progress. Sign-out leaves local copies on the device.
+
+**Private practice.** Your settings, typed terminal commands, terminal logs, replays, inbox, undo history, certificate name and postmortem notes stay out of cloud saves. Download a report or certificate yourself if you want a copy. Sandbox and custom challenges are practice only.
+
+**Sync & rankings** also offers one optional private checkpoint. Save a snapshot of one unfinished cluster level, a factory or specialist bests. Uploading another selection replaces the slot. Restoring specialist bests keeps the higher scores. Deleting this slot leaves automatic saves intact.
 
 Public rankings are optional. Publishing shares a random rack identifier and the sum of your best scores on levels 1–28, up to 2,800 points. The game displays ten entries at a time. These self-reported scores are for friendly competition. You can update or remove your entry under **Sync & rankings**. The factory, specialist practice and learning history are scored separately.
 
-Firebase handles sign-in and stores synced scores. The operator can see account and score information. Encrypted daily backups keep up to 30 snapshots of synced game progress and account metadata including email addresses. Passwords, password hashes and login sessions are excluded. The private operator dashboard shows activity estimates, campaign statistics and pseudonymous rankings. [Public visitor counts](https://nrack-play.web.app/?stats) use Abacus and a local browser flag. They are approximate. The game sends no player ID, score or terminal history to the counter. Do Not Track and Global Privacy Control suppress counting.
+### What the operator can see
+
+Firebase handles sign-in and stores synced game progress. The operator has access to account and game records. An encrypted daily backup to private Dropbox storage covers synced progress, the optional private checkpoint and limited account metadata including email addresses. The scheduled job keeps up to 30 successful snapshots. It excludes passwords, password hashes, login sessions, public listings and device-only data.
+
+The private operator dashboard shows activity estimates, statistics for all 88 levels, progress summaries for the other activities and pseudonymous rankings. [Public visitor counts](https://nrack-play.web.app/?stats) use Abacus and a local browser flag. They are approximate. The game sends no player ID, score or terminal history to the counter. Do Not Track and Global Privacy Control suppress counting.
 
 ## How the repositories fit together
 

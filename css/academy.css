@@ -37,6 +37,13 @@
 #academy .ac-dial strong{font:700 clamp(26px,5vw,45px)/1.2 Space,sans-serif;letter-spacing:-.04em}
 #academy .ac-dial small{font-size:.56em;color:var(--soft)}
 #academy .ac-dial span{font-size:13px;color:var(--ac-light)}
+#academy .ac-week{
+  grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--ac-rim);padding-top:12px;font-size:14px;font-weight:600
+}
+#academy .ac-week>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;flex-basis:45%}
+#academy .ac-week>div>div{display:grid;gap:6px;text-align:center;color:var(--soft);font-size:12px}
+#academy .ac-week>div>.ac-current{color:var(--ac-light)}
 #academy .ac-tiles,#academy .ac-skills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #academy .ac-tiles button{
   display:grid;justify-items:start;align-content:start;gap:3px;padding:16px;
@@ -82,6 +89,7 @@
   #academy .ac-tiles button:hover,#academy .ac-choice:hover{border-color:var(--outline,#57708c);background:var(--fill)}
 }
 @media(max-width:680px){
+  #academy .ac-week{display:grid;grid-template-columns:1fr;margin-top:5px;align-items:start}
   #academy .ac-skills{grid-template-columns:repeat(2,1fr)}
   #academy .ac-tiles{grid-template-columns:1fr;gap:7px}
   #academy .ac-tiles button{grid-template-columns:32px 1fr;align-items:center;padding:12px}
