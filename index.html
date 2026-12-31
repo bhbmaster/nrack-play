@@ -6,7 +6,7 @@
   <meta name="description" content="Build a GPU cluster and troubleshoot training incidents in 2D or 3D. Explore 28 cluster levels and 60 specialist missions, or design and operate your own AI factory.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090a0b">
-  <meta name="version" content="2.1.1">
+  <meta name="version" content="2.1.2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/nrack-192.png">
   <link rel="icon" href="assets/mark-realistic.svg">
@@ -46,6 +46,7 @@
       <button id="parts"><i data-icon="book"></i>Parts</button>
       <button id="nums"><i data-icon="hash"></i>Numbers</button>
       <button id="audio" aria-label="Sound and voice settings" title="Sound and voice settings"><i data-icon="speaker"></i><span>Sound &amp; voice</span></button>
+      <button data-cloud hidden aria-label="Cloud sync" aria-haspopup="dialog" aria-controls="saveDetails"></button>
       <button id="who" aria-haspopup="dialog"><i data-icon="person"></i><span class="player"><small>Signed in</small><bdi>Sign in</bdi></span></button>
     </div>
     <button id="more" aria-label="Menu" aria-haspopup="dialog"><i data-icon="menu"></i></button>
@@ -123,7 +124,7 @@
   <button data-pane="panel"><i data-icon="sliders"></i><span id="tabname">Setup</span></button>
   <button data-pane="term"><i data-icon="terminal"></i>Terminal<span id="badge" hidden></span></button>
 </nav>
-<footer><span>nrack v2.1.1</span> Independent study game. Unaffiliated with NVIDIA. Some rates and prices are estimates.
+<footer><span>nrack v2.1.2</span> Independent study game. Unaffiliated with NVIDIA. Some rates and prices are estimates.
   <a href="LICENSE.txt" target="_blank" rel="noopener">© 2026 bhbmaster · License</a>
   <button id="stats" aria-haspopup="dialog"><i data-icon="pulse"></i>Visitor stats</button>
 </footer>
@@ -134,10 +135,25 @@
 </div>
 <div id="notice" role="status" hidden></div>
 <div id="tip" tabindex="-1" role="dialog" aria-label="What this word means" hidden></div>
+<dialog id="saveDetails" aria-labelledby="saveTitle" aria-describedby="saveHeading saveMessage">
+  <div class="dh">
+    <h2 id="saveTitle">Cloud sync</h2>
+    <button id="closeSave" class="icon" aria-label="Close sync details" autofocus><i data-icon="close"></i></button>
+  </div>
+  <div class="db">
+    <div class="save-state" role="status" aria-atomic="true">
+      <div id="saveGlyph"></div>
+      <div><h3 id="saveHeading"></h3><p id="saveMessage"></p></div>
+    </div>
+    <div class="save-time"><span>Last confirmed this session</span><strong id="saveConfirmed"></strong></div>
+    <p>Scores, unfinished levels, AI Factory, Academy and labs sync automatically. Settings and terminal history stay on this device.</p>
+    <button id="saveNow" class="go">Sync now</button>
+  </div>
+</dialog>
 <dialog id="welcome" aria-labelledby="welcomeTitle">
   <div class="lobby">
     <div class="lobby-top">
-      <div class="wordmark"><img src="assets/mark-realistic.svg" alt="">nrack</div>
+      <div class="wordmark"><img src="assets/mark-realistic.svg" alt=""><span>nrack</span></div>
       <div class="themes" role="group" aria-label="Game theme">
         <button data-theme-choice="realistic" data-src="assets/menu-carbon.svg" data-mark-src="assets/mark-realistic.svg" aria-pressed="true"><i></i>Realistic</button>
         <button data-theme-choice="classic" data-src="assets/menu-rack.svg" data-mark-src="assets/mark.svg" aria-pressed="false"><i></i>Classic</button>
@@ -146,6 +162,7 @@
       <div class="lobby-tools">
         <button data-open="stats" title="Visitor stats" aria-label="Visitor stats"><i data-icon="pulse"></i><span>Visitor stats</span></button>
         <button data-open="audio" title="Sound and voice settings" aria-label="Sound and voice settings"><i data-icon="speaker"></i><span>Sound &amp; voice</span></button>
+        <button data-cloud hidden aria-label="Cloud sync" aria-haspopup="dialog" aria-controls="saveDetails"></button>
         <button data-open="who" aria-haspopup="dialog"><i data-icon="person"></i><span class="player"><small>Signed in</small><bdi>Sign in</bdi></span></button>
       </div>
     </div>
@@ -197,7 +214,7 @@
     </div>
     <p id="saveWarning" role="status" hidden>Storage is full or unavailable. Keep this tab open to preserve your run.</p>
     <div class="lobby-foot">
-      <span>nrack v2.1.1</span><a href="LICENSE.txt" target="_blank" rel="noopener">© 2026 bhbmaster · License</a>
+      <span>nrack v2.1.2</span><a href="LICENSE.txt" target="_blank" rel="noopener">© 2026 bhbmaster · License</a>
       <button data-open="nums">Numbers &amp; sources</button>
     </div>
   </div>

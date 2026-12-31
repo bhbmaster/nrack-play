@@ -1,6 +1,6 @@
 # <img src="assets/mark.svg" width="34" alt=""> nrack
 
-**[Play nrack](https://nrack-play.web.app/)** · Version 2.1.1 · [Guest mirror](https://bhbmaster.github.io/nrack-play/) · [Visitor stats](https://nrack-play.web.app/?stats) · [License](LICENSE.txt)
+**[Play nrack](https://nrack-play.web.app/)** · Version 2.1.2 · [Guest mirror](https://bhbmaster.github.io/nrack-play/) · [Visitor stats](https://nrack-play.web.app/?stats) · [License](LICENSE.txt)
 
 A training job uses eight GPUs, but they're busy only 60% of the time. Are the drives too slow? Is the network congested? Can the CPUs decode the photos quickly enough? Wire the cluster, run tests and prove what fixed the slowdown.
 
@@ -118,7 +118,9 @@ Replay an assignment for another fault or customer brief. **Hardware** links to 
 
 [Firebase Hosting](https://nrack-play.web.app/) supports Google or username and password sign-in. Save your username and password in a password manager.
 
-After you sign in or create an account, the dialog closes. The player button at the top right shows your username or Google display name, which may be shortened on small screens. Select it to reopen **Player account**, check sync status or sign out.
+After you sign in or create an account, the dialog closes. Select your username or Google display name at the top right to reopen **Player account** or sign out. Long names may appear shortened on small screens.
+
+The **cloud icon** beside your name shows whether the game is saving, synced or offline. Tap it in the main menu or during a cluster level for automatic save details and **Sync now**. The private checkpoint and public rankings have separate controls under **Sync & rankings**.
 
 **Set up recovery before you forget your password.** Sign in with your username, select your name → **Set up recovery**, verify your password and select **Link Google for recovery**. Choose a Google account you control that has no other nrack profile. This gives it access to the same saved progress and lets it reset your password.
 
@@ -127,7 +129,7 @@ If you forget your password, select **Sign in → Forgot password? → Sign in w
 ### Continue on another device
 
 1. Sign in on [the main site](https://nrack-play.web.app/) **before** starting. If you played under this account in an earlier version, first open the updated game in that same browser on the same site.
-2. Return to the menu and check the sync status before switching devices. Use **Sync now** to refresh. If you lose connectivity while signed in, keep the local save and reconnect. The game retries automatically.
+2. Wait for the cloud to show **Synced** before switching devices. Pending changes may exist only on this device. If you go offline, reconnect in the same browser on the same device. The game retries automatically.
 3. Sign in to the same account on the other device, let sync finish and reopen the activity. Timed cluster runs resume paused. A daily incident expires at midnight UTC.
 
 | Progress | What follows your account |

@@ -41,17 +41,17 @@
 @media(max-width:1150px){
   #welcome .lobby-tools [data-signed-in]{max-width:18vw}
 }
-@media(max-width:1060px){
+@media(max-width:1130px){
   #welcome .lobby-tools:has([data-signed-in]) button:not([data-open=who]) span{display:none}
 }
 @media(max-width:900px){
   .top .end:has([data-signed-in]){display:flex}
-  .top .end button:not(#who){display:none}
+  .top .end button:not(#who,[data-cloud]){display:none}
   .top #who[data-signed-in]{max-width:min(28vw,175px);gap:5px}
   .top .end:has([data-signed-in])+#more{margin-left:0}
 }
 @media(max-width:800px){
-  #welcome .lobby-tools [data-signed-in]{max-width:min(250px,calc(90vw - 218px))}
+  #welcome .lobby-tools [data-signed-in]{max-width:min(250px,calc(90vw - 268px))}
 }
 @media(max-width:540px){
   .top #who[data-signed-in] .ico,#welcome .lobby-tools [data-signed-in] .ico{display:none}

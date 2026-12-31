@@ -27,3 +27,44 @@
 #autoRow button{min-height:38px;font-size:14px;padding:6px 12px;border-radius:9px}
 #syncNow{color:var(--aqua)}
 @media(max-width:560px){#autoRow button{min-height:44px}#autoRow:has(:is(#recoverBranch,#importGuest):not([hidden])) #cloudState{flex-basis:100%}}
+
+/* Two independent targets so checking sync never opens the profile. */
+[data-phase=synced]{--cloud:var(--success,#70e3b2)}
+[data-phase=pending],[data-phase=offline]{--cloud:var(--sun)}
+[data-phase=checking],[data-phase=saving]{--cloud:var(--blue)}
+[data-phase=storage],[data-phase=error],[data-phase=import]{--cloud:var(--hot)}
+.top .end [data-cloud],#welcome .lobby-tools [data-cloud]{
+  flex:none;justify-content:center;min-height:40px;width:40px;padding:0;border-radius:50%;
+}
+.top .end [data-cloud] .ico,#welcome .lobby-tools [data-cloud] .ico{
+  width:23px;height:23px;color:var(--cloud);
+}
+@media(prefers-reduced-motion:no-preference){
+  :is([data-phase=saving],[data-phase=checking]) .ico:not(#closeSave .ico){animation:cloudFade 1.2s ease-in-out infinite alternate}
+  @keyframes cloudFade{to{opacity:.6}}
+}
+#saveDetails{max-width:410px}
+#saveDetails .db{font-size:14px;gap:18px}
+#saveDetails .save-state{display:flex;gap:13px;align-items:flex-start}
+#saveGlyph{flex:none;color:var(--cloud);background:var(--well,#0c1524);border:1px solid var(--line);padding:9px;border-radius:13px}
+#saveGlyph .ico{display:block;width:30px;height:30px}
+#saveHeading{color:var(--cloud);font-size:20px;margin:0 0 4px}
+#saveDetails .save-time{display:grid;gap:3px;border-block:1px solid var(--line);padding-block:12px}
+#saveDetails .save-time span,#saveDetails .db>p{color:var(--soft)}
+#saveDetails .save-time strong{font-variant-numeric:tabular-nums}
+#saveNow{text-align:center;min-height:44px}
+#saveNow[aria-disabled=true]{opacity:.55;cursor:default}
+@media(min-width:1391px) and (max-width:1440px){
+  .top:has([data-signed-in]){gap:14px}
+}
+@media(max-width:600px){
+  .top:has([data-signed-in]) #lvls b .word{display:none}
+}
+@media(max-width:405px){
+  .lobby-top:has([data-signed-in]) .wordmark span{display:none}
+  #welcome .lobby-tools [data-signed-in]{max-width:calc(90vw - 191px)}
+  .top:has([data-signed-in]){gap:3px}
+  .top:has([data-signed-in]) .end{gap:0}
+  .top:has([data-signed-in]) #lvls{gap:5px;padding-inline:5px}
+  .top #who[data-signed-in]{max-width:21vw}
+}
