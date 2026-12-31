@@ -1,6 +1,6 @@
 # <img src="assets/mark.svg" width="34" alt=""> nrack
 
-**[Play nrack](https://nrack-play.web.app/)** · Version 2.1.0 · [Guest mirror](https://bhbmaster.github.io/nrack-play/) · [Visitor stats](https://nrack-play.web.app/?stats) · [License](LICENSE.txt)
+**[Play nrack](https://nrack-play.web.app/)** · Version 2.1.1 · [Guest mirror](https://bhbmaster.github.io/nrack-play/) · [Visitor stats](https://nrack-play.web.app/?stats) · [License](LICENSE.txt)
 
 A training job uses eight GPUs, but they're busy only 60% of the time. Are the drives too slow? Is the network congested? Can the CPUs decode the photos quickly enough? Wire the cluster, run tests and prove what fixed the slowdown.
 
@@ -118,9 +118,11 @@ Replay an assignment for another fault or customer brief. **Hardware** links to 
 
 [Firebase Hosting](https://nrack-play.web.app/) supports Google or username and password sign-in. Save your username and password in a password manager.
 
-**Set up recovery before you forget your password.** Sign in with your username, open **Account → Set up recovery**, verify your password and select **Link Google for recovery**. Choose a Google account you control that has no other nrack profile. This gives it access to the same saved progress and lets it reset your password.
+After you sign in or create an account, the dialog closes. The player button at the top right shows your username or Google display name, which may be shortened on small screens. Select it to reopen **Player account**, check sync status or sign out.
 
-If you forget your password, select **Sign in → Forgot password? → Sign in with linked Google**, then **Reset with Google**. Enter a new password twice and verify the linked Google account. If you still know your password, use **Account → Change password**. An unlinked Google login opens a separate profile. A username with no prior link has no reset method.
+**Set up recovery before you forget your password.** Sign in with your username, select your name → **Set up recovery**, verify your password and select **Link Google for recovery**. Choose a Google account you control that has no other nrack profile. This gives it access to the same saved progress and lets it reset your password.
+
+If you forget your password, select **Sign in → Forgot password? → Sign in with linked Google**, then **Reset with Google**. Enter a new password twice and verify the linked Google account. If you still know your password, select your name → **Change password**. An unlinked Google login opens a separate profile. A username with no prior link has no reset method.
 
 ### Continue on another device
 

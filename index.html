@@ -6,7 +6,7 @@
   <meta name="description" content="Build a GPU cluster and troubleshoot training incidents in 2D or 3D. Explore 28 cluster levels and 60 specialist missions, or design and operate your own AI factory.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090a0b">
-  <meta name="version" content="2.1.0">
+  <meta name="version" content="2.1.1">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/nrack-192.png">
   <link rel="icon" href="assets/mark-realistic.svg">
@@ -37,7 +37,7 @@
 <body data-pane="board" class="loading">
 <header>
   <div class="top">
-    <h1><button id="home" aria-label="Main menu" title="Main menu" aria-haspopup="dialog"><img src="assets/mark-realistic.svg" alt="">nrack<i data-icon="home"></i></button></h1>
+    <h1><button id="home" aria-label="Main menu" title="Main menu" aria-haspopup="dialog"><img src="assets/mark-realistic.svg" alt=""><span>nrack</span><i data-icon="home"></i></button></h1>
     <button id="lvls" aria-haspopup="dialog"></button>
     <div class="end">
       <button id="monitor" aria-label="Monitor" title="Monitoring room"><i data-icon="pulse"></i><span>Monitor</span></button>
@@ -46,7 +46,7 @@
       <button id="parts"><i data-icon="book"></i>Parts</button>
       <button id="nums"><i data-icon="hash"></i>Numbers</button>
       <button id="audio" aria-label="Sound and voice settings" title="Sound and voice settings"><i data-icon="speaker"></i><span>Sound &amp; voice</span></button>
-      <button id="who" aria-haspopup="dialog"><i data-icon="person"></i><span>Sign in</span></button>
+      <button id="who" aria-haspopup="dialog"><i data-icon="person"></i><span class="player"><small>Signed in</small><bdi>Sign in</bdi></span></button>
     </div>
     <button id="more" aria-label="Menu" aria-haspopup="dialog"><i data-icon="menu"></i></button>
   </div>
@@ -123,7 +123,7 @@
   <button data-pane="panel"><i data-icon="sliders"></i><span id="tabname">Setup</span></button>
   <button data-pane="term"><i data-icon="terminal"></i>Terminal<span id="badge" hidden></span></button>
 </nav>
-<footer><span>nrack v2.1.0</span> Independent study game. Unaffiliated with NVIDIA. Some rates and prices are estimates.
+<footer><span>nrack v2.1.1</span> Independent study game. Unaffiliated with NVIDIA. Some rates and prices are estimates.
   <a href="LICENSE.txt" target="_blank" rel="noopener">© 2026 bhbmaster · License</a>
   <button id="stats" aria-haspopup="dialog"><i data-icon="pulse"></i>Visitor stats</button>
 </footer>
@@ -146,7 +146,7 @@
       <div class="lobby-tools">
         <button data-open="stats" title="Visitor stats" aria-label="Visitor stats"><i data-icon="pulse"></i><span>Visitor stats</span></button>
         <button data-open="audio" title="Sound and voice settings" aria-label="Sound and voice settings"><i data-icon="speaker"></i><span>Sound &amp; voice</span></button>
-        <button data-open="who"><i data-icon="person"></i><span>Sign in</span></button>
+        <button data-open="who" aria-haspopup="dialog"><i data-icon="person"></i><span class="player"><small>Signed in</small><bdi>Sign in</bdi></span></button>
       </div>
     </div>
     <div id="autoRow" hidden>
@@ -197,7 +197,7 @@
     </div>
     <p id="saveWarning" role="status" hidden>Storage is full or unavailable. Keep this tab open to preserve your run.</p>
     <div class="lobby-foot">
-      <span>nrack v2.1.0</span><a href="LICENSE.txt" target="_blank" rel="noopener">© 2026 bhbmaster · License</a>
+      <span>nrack v2.1.1</span><a href="LICENSE.txt" target="_blank" rel="noopener">© 2026 bhbmaster · License</a>
       <button data-open="nums">Numbers &amp; sources</button>
     </div>
   </div>

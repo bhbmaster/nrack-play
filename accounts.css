@@ -25,3 +25,41 @@
 #accountDialog #accountSync{color:var(--aqua)}
 #accountDialog .account-error{color:var(--hot)}
 #accountDialog .account-error:empty,#accountDialog #accountSync:empty,#accountDialog #accountSuccess:empty{display:none}
+
+/* Keep the full name in the accessible label, even on the narrow play bar. */
+.player{display:grid;text-align:left;line-height:1.25}
+.player small{display:none;font:600 10px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--aqua)}
+[data-signed-in] .player small{display:block}
+.player bdi{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-signed-in] .player bdi{font-weight:650;color:var(--ink)}
+#welcome .lobby-tools [data-signed-in],.top #who[data-signed-in]{padding-block:4px}
+#welcome .lobby-tools [data-signed-in]{max-width:250px}
+#accountName{overflow-wrap:anywhere}
+.top #who[data-signed-in]{max-width:clamp(115px,13vw,210px)}
+.top:has([data-signed-in]) :is(h1,.end,#lvls b){flex-shrink:0}
+.top:has([data-signed-in]) #lvls>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:1150px){
+  #welcome .lobby-tools [data-signed-in]{max-width:18vw}
+}
+@media(max-width:1060px){
+  #welcome .lobby-tools:has([data-signed-in]) button:not([data-open=who]) span{display:none}
+}
+@media(max-width:900px){
+  .top .end:has([data-signed-in]){display:flex}
+  .top .end button:not(#who){display:none}
+  .top #who[data-signed-in]{max-width:min(28vw,175px);gap:5px}
+  .top .end:has([data-signed-in])+#more{margin-left:0}
+}
+@media(max-width:800px){
+  #welcome .lobby-tools [data-signed-in]{max-width:min(250px,calc(90vw - 218px))}
+}
+@media(max-width:540px){
+  .top #who[data-signed-in] .ico,#welcome .lobby-tools [data-signed-in] .ico{display:none}
+  .top #who[data-signed-in]{padding-inline:3px;font-size:12px;max-width:22vw}
+  .player small{font-size:9px}
+}
+@media(max-width:440px){
+  .top:has([data-signed-in]) #home span{display:none}
+  .top:has([data-signed-in]) #home{min-width:36px;justify-content:center}
+  .top #who[data-signed-in]{max-width:26vw}
+}
